@@ -595,7 +595,7 @@ const buocCua = (mon, z, dan) => {
     : i.tp === d.tp && i.sl ? { ...i, sl: { ...i.sl, [z]: i.sl[z] + (dan === 'it' ? -d.it[z] : d.nhieu[z]) } } : i));
 };
 const CONGCU = ['Đá', 'Đánh tan', 'Lắc đều', 'Rắc cacao', 'Đóng gói'];
-const lyMoi = () => ({ lop: [], da: 0, cacao: false, goi: false, b: 0, xong: [], loi: 0, von: 0, bat: false, xui: Math.random() < 1 / 3 });
+const lyMoi = () => ({ lop: [], da: 0, cacao: false, goi: false, b: 0, xong: [], loi: 0, von: 0, bat: false, xui: true });
 const batDau = (tap, vt) => {
   const n = tap ? tap.ngay : vt ? D.soNgay : ngayChon, so = tap ? 0 : vt ? 1e6 : soKhach(n);
   G = { tap, vt, n, sk: tap || vt ? 0 : n, dung: false, hang: [], conLai: so, khach: so, toi: 0, chon: null, ly: lyMoi(), id: 0, goiy: !!tap, mang: 3, cao: 0, truoc: '', tg: 0, lien: 0, th: 0, daTh: false, moc: 10, hetDa: 0, vet: 0, toi15: 0, du: null, traDu: 0,
@@ -714,9 +714,9 @@ const lam = (tp, sl) => {
   veQuay();
   if (c.b >= k.buoc.length) giaoLy();
 };
-/* Tay nhanh quá: chạm 3 lần liền, mỗi lần cách nhau dưới 0,5 giây, thì cứ 3 ly đổ 1 */
+/* Tay nhanh quá: chạm 3 lần liền, mỗi lần cách nhau dưới 1 giây, là đổ ly; ly pha lại thì không đổ nữa */
 const cham = () => {
-  const luc = performance.now(), c = G.ly; G.lien = luc - G.tg < 500 ? G.lien + 1 : 1; G.tg = luc;
+  const luc = performance.now(), c = G.ly; G.lien = luc - G.tg < 1000 ? G.lien + 1 : 1; G.tg = luc;
   if (G.tap || chi() || G.dung || G.giao || G.lien < 3 || !c.xui || !c.bat || c.goi) return false;
   G.lien = 0; $('sl').classList.remove('hien'); doLy(); return true;
 };
