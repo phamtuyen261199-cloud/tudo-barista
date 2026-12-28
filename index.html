@@ -68,6 +68,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--xanh);outline-o
 <style>
 #nha .bien{background:var(--vang);padding:16px 16px 22px;position:relative}
 #nha .bien h2{font-size:22px}
+#btiem{display:block;width:100%;height:232px;position:relative;overflow:hidden;border:2.5px solid var(--nau);box-shadow:3px 3px 0 var(--nau);margin-bottom:14px;background:#f7ecd2}#btiem svg{position:absolute;left:0;top:0;width:100%;height:auto}#btiem span{position:absolute;left:0;right:0;bottom:0;background:var(--nau);color:#fff;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:600}#btiem b{font:400 15px/1.25 Bungee;color:var(--vang)}
+.doi{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bx{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2.5px solid var(--nau);box-shadow:3px 3px 0 var(--nau);padding:11px 14px;margin-bottom:18px}.bx span:first-child{flex:1}.bx b{display:block;font:400 15px/1.25 Bungee}.bx small{font-size:14px;color:#765540}.bx .mui{background:var(--nau);color:#fff;font-weight:700;padding:8px 14px}
 #nha .tien{display:flex;gap:18px;margin-top:8px}
 #nha .tien .so{font-size:18px}
 #ngay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 20px}
@@ -88,13 +91,17 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--xanh);outline-o
   <div class="bien">
     <div style="display:flex;align-items:start;gap:10px"><h2 id="tenquan" style="flex:1"></h2><button class="tron" data-tieng aria-label="Bật tắt âm thanh"></button></div>
     <div id="chao"></div>
-    <div class="tien"><div>Tiền quán<div class="so" id="tienquan"></div></div><div>Sao<div class="so" id="tongsao"></div></div></div>
+    <div class="tien"><div>Tiền quán<div class="so" id="tienquan"></div></div><div>Tiền lời<div class="so" id="tienloi"></div></div><div>Sao<div class="so" id="tongsao"></div></div></div>
   </div>
   <div class="cuon">
+    <button id="btiem"></button>
+    <div class="doi"><button class="bx" id="bquen"><span><b>Khách quen</b><small id="soquen"></small></span></button>
+    <button class="bx" id="bxep"><span><b>Xếp hạng tuần</b><small>Đua pha đúng</small></span></button></div>
     <h3>Các ngày</h3>
     <div id="ngay"></div>
     <div id="votan"></div>
     <h3>Nâng cấp quán</h3>
+    <p style="margin:0 0 4px;font-size:14px;color:#765540">Mua bằng tiền lời, vốn nhập hàng giữ nguyên.</p>
     <div id="nangcap"></div>
   </div>
   <div class="chan" style="grid-template-columns:1fr 1fr">
@@ -121,6 +128,38 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--xanh);outline-o
 <section class="man" id="so">
   <div class="dau"><button class="tron" data-ve="nha" aria-label="Quay lại"></button><h2>Sổ công thức</h2></div>
   <div class="cuon" id="dsmon"></div>
+</section>
+
+<style>
+#xep .tab{display:grid;grid-template-columns:1fr 1fr;border:2.5px solid var(--nau);margin-bottom:14px}#xep .tab button{min-height:46px;font-weight:700;background:#fff}#xep .tab button.co{background:var(--nau);color:#fff}
+.hg2{display:flex;align-items:center;gap:12px;padding:9px 12px;border-bottom:1px solid #e6d3a5}.hg2 .so{width:30px;font-size:17px;text-align:center;flex:none}.hg2 .g{flex:1}.hg2 .g b{display:block;line-height:1.3}.hg2 small{font-size:14px;color:#6b4c38}.hg2 .d{font-size:17px}
+.hg2.t .so:first-child{background:var(--vang);line-height:30px}.hg2.minh{background:var(--xanh);color:#fff}.hg2.minh small{color:#fff}
+#xep .ds2{background:#fff;border:2.5px solid var(--nau);box-shadow:3px 3px 0 var(--nau);margin-bottom:14px}#xep p{margin:0 0 14px;font-size:15px}#xep .ds2 p{margin:0;padding:16px}
+</style>
+<style>
+#canhtiem{height:45%;min-height:260px;flex:none;border-bottom:4px solid var(--nau);background:#f7ecd2;overflow:hidden}#canhtiem svg{width:100%;height:100%;display:block}
+#tiem .dau .so{font-size:15px}
+.bo5{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px 4px}.bo5 button{flex:none;border:2.5px solid var(--nau);background:#fff;padding:7px 12px;font-weight:700;font-size:14.5px;min-height:48px;line-height:1.25}.bo5 small{display:block;font-weight:600;font-size:13px}.bo5 .co{background:var(--nau);color:#fff}
+.ghi{margin:0 0 12px;font-size:15px}
+.luoi{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mon2{background:#fff;border:2.5px solid var(--nau);padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}.mon2 svg{width:100%;height:84px;display:block}.mon2 b{line-height:1.25;font-size:15px}.mon2 small{font-size:13.5px;color:#765540}.mon2 .nho{width:100%;margin-top:auto}.mon2 small+.nho{margin-top:6px}.mon2.bay{background:#f3e2b8}.mon2.bay .nho{background:var(--xanh)}
+.luoi3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.kq2{border:2.5px solid var(--nau);background:#fff;padding:0 0 6px;font-weight:700;font-size:13px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:4px}.kq2 .h2{width:100%;height:104px;overflow:hidden}.kq2 .h2 svg{width:100%;height:130px;display:block}.kq2.la .h2 svg{filter:brightness(0) opacity(.2)}.kq2>span{min-height:32px;display:grid;place-items:center;padding:0 4px}.kq2 .tim{display:flex;gap:2px}.kq2 .tim svg{width:15px;height:15px}
+.mq{width:54px;height:54px;flex:none;overflow:hidden;border:2px solid var(--nau)}.mq svg{width:100%;display:block}
+.chdung{height:150px;margin:0 0 12px;border:2.5px solid var(--nau);overflow:hidden}.chdung svg{height:100%;width:100%;display:block}
+#phu .chuyen{border-top:1px solid #e6d3a5;padding-top:9px}#phu .khoa2{color:#8d7a62}
+</style>
+<section class="man" id="tiem">
+  <div class="dau"><button class="tron" data-ve="nha" aria-label="Quay lại"></button><h2>Trang trí tiệm</h2><div style="text-align:right;line-height:1.2;font-size:14px">Tiền lời<div class="so" id="loitiem"></div></div></div>
+  <div id="canhtiem"></div>
+  <div class="cuon" id="ndtiem"></div>
+</section>
+<section class="man" id="quen">
+  <div class="dau"><button class="tron" data-ve="nha" aria-label="Quay lại"></button><h2>Sổ khách quen</h2></div>
+  <div class="cuon" id="ndquen"></div>
+</section>
+
+<section class="man" id="xep">
+  <div class="dau"><button class="tron" data-ve="nha" aria-label="Quay lại"></button><h2>Xếp hạng tuần</h2></div>
+  <div class="cuon" id="ndxep"></div>
 </section>
 
 <section class="man" id="chuanbi">
@@ -165,9 +204,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--xanh);outline-o
 #dem2{position:absolute;inset:0;background:#0d0905;opacity:0;pointer-events:none;transition:opacity .25s;z-index:1}.toi #dem2{opacity:.93}.toi #ly,.toi #phieu{z-index:2}.toi #ke{background:#1a120b}
 #th{position:absolute;left:50%;top:27%;transform:translateX(-50%);background:var(--loi);color:#fff;font:400 13px/1.15 Bungee;padding:8px 12px;border:2.5px solid var(--nau);z-index:4;display:none;white-space:nowrap}#th.hien{display:block}
 #vets button{position:absolute;width:54px;height:46px;z-index:4;padding:3px}#vets svg{width:100%;height:100%;display:block}
-#du{position:absolute;right:14px;bottom:42%;z-index:3;display:none;background:var(--xanh);color:#fff;border:2.5px solid var(--nau);box-shadow:3px 3px 0 var(--nau);padding:6px 10px;font-size:13px;line-height:1.2;font-weight:600;text-align:left;min-height:44px}#du.hien{display:block}#du b{display:block}
+#du{position:absolute;right:14px;bottom:calc(42% + 28px);z-index:3;display:none;background:var(--xanh);color:#fff;border:2.5px solid var(--nau);box-shadow:3px 3px 0 var(--nau);padding:6px 10px;font-size:13px;line-height:1.2;font-weight:600;text-align:left;min-height:44px}#du.hien{display:block}#du b{display:block}
 #ke #cong button.gap{background:var(--loi);color:#fff;animation:gap .4s infinite alternate}@keyframes gap{to{transform:scale(1.07)}}
-#cao{position:absolute;left:50%;bottom:41%;transform:translateX(-50%);background:var(--loi);color:#fff;font:400 13px/1 Bungee;padding:7px 12px;border:2.5px solid var(--nau);z-index:3;display:none;white-space:nowrap}#cao.hien{display:block}
+#cao{position:absolute;left:50%;bottom:calc(41% + 30px);transform:translateX(-50%);background:var(--loi);color:#fff;font:400 13px/1 Bungee;padding:7px 12px;border:2.5px solid var(--nau);z-index:3;display:none;white-space:nowrap}#cao.hien{display:block}
+#phieu .ch{position:absolute;left:-2.5px;bottom:100%;white-space:nowrap;background:var(--kem);border:2.5px solid var(--nau);border-bottom:0;padding:3px 9px;font-size:12.5px;line-height:1.25;font-weight:600}#phieu .ch b{font:400 12px/1 Bungee;margin-right:6px}
+#phieu .ch.co{background:var(--xanh);color:#fff}#phieu .ch.dut{background:var(--loi);color:#fff}#phieu .ch.nay2{animation:nay .4s ease-out;transform-origin:0 100%}
 #phieu .size{font-family:Bungee;font-size:13px;color:var(--do);margin:2px 0}
 #phieu small{font-size:13px;line-height:1.3}
 #bao{position:absolute;top:36%;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;background:var(--nau);color:#fff;font-weight:600;font-size:15px;padding:7px 14px;z-index:5;text-align:center;opacity:0;transition:opacity .15s;pointer-events:none}
@@ -246,6 +287,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--xanh);outline-o
 #tong .dinh{background:var(--vang);padding:26px 16px 20px;text-align:center}
 #tong .dinh h2{font-size:24px}
 #tong .sao{justify-content:center;margin-top:8px}#tong .sao svg{width:46px;height:46px}
+.gan{background:var(--kem)}.gan p{margin:0 0 10px!important}.gan.sat{background:var(--vang)}.gan .tt{height:14px;border:2.5px solid var(--nau);background:#fff}.gan .tt i{display:block;height:100%;background:var(--xanh)}.gan.sat .tt i{background:var(--loi)}
 #phu{position:absolute;inset:0;background:#3b1f12d9;display:none;z-index:20;padding:18px;align-items:center;justify-content:center}
 #phu.hien{display:flex}
 #phu .the{width:100%;max-height:100%;overflow:auto;margin:0}
@@ -271,9 +313,13 @@ const giu = { lay(k) { try { return localStorage.getItem(k); } catch (e) { retur
 
 /* ===== Kết nối máy chủ (bản chơi thử dùng dữ liệu kèm sẵn) ===== */
 const THU = window.CHOI_THU || null;
+const MAUXEP = !THU ? [] : [['An', 'Lê Văn Duyệt', 13, 14, 5], ['Bình', 'Lê Quang Định', 12, 14, 5], ['Chi', 'Quang Trung', 11, 14, 5], ['Dũng', 'Hồ Văn Huê', 10, 13, 5], ['Giang', 'Lê Quang Định', 9, 12, 4], ['Hà', 'Đinh Bộ Lĩnh', 9, 13, 4], ['Khánh', 'Hồ Văn Huê', 8, 12, 3], ['Lan', 'Quang Trung', 8, 13, 2], ['Minh', 'Lê Văn Duyệt', 7, 11, 2], ['Nga', 'Đinh Bộ Lĩnh', 7, 12, 1]]
+  .flatMap(x => Array.from({ length: x[4] }, () => ({ ma: x[0], ten: x[0], cn: x[1], dung: x[2], ly: x[3] })));
 const goi = (ham, ...bien) => new Promise((ok, hong) => {
   if (THU) {
     if (ham === 'dangNhap' || ham === 'vaoLai') return ok({ token: 'thu', ten: 'bạn', data: THU, tienDo: JSON.parse(giu.lay('tdb_thu') || 'null') });
+    if (ham === 'bangXep') return ok(window.XEP_THU(MAUXEP.concat(JSON.parse(giu.lay('tdb_tuan') || '[]')), 'thu'));
+    if (ham === 'xongNgay') { const q = bien[1]; giu.ghi('tdb_tuan', JSON.stringify(JSON.parse(giu.lay('tdb_tuan') || '[]').concat({ ma: 'thu', ten: 'Bạn', cn: 'Lê Quang Định', dung: q.dungNgay, ly: q.ly }).slice(-40))); }
     giu.ghi('tdb_thu', JSON.stringify(bien[bien.length - 1]));
     return ok(true);
   }
@@ -304,6 +350,7 @@ const AM = {
   sai() { not(180, 0, .2, 'sawtooth', .12); not(130, .12, .25, 'sawtooth', .12); },
   xong() { [660, 880, 1320].forEach((f, i) => not(f, i * .09, .25)); },
   khach() { not(988, 0, .15, 'sine', .12); not(1319, .1, .3, 'sine', .12); },
+  moc() { [784, 988, 1175, 1568].forEach((f, i) => not(f, .3 + i * .08, .22, 'triangle', .14)); },
   bo() { not(330, 0, .2); not(247, .18, .3); },
   do() { [520, 400, 300, 210].forEach((f, i) => not(f, i * .07, .12, 'sawtooth', .1)); [1700, 2300, 1500].forEach((f, i) => not(f, .3 + i * .05, .06, 'square', .05)); },
   het() { [523, 659, 784, 1047].forEach((f, i) => not(f, i * .13, .35)); }
@@ -396,6 +443,61 @@ const DS=[
 {ten:'Chủ Tịch Vàng',nen:'#74252e',da:'#ddb699',da2:'#c09472',da3:'#8d6246',may:'M64 90q12-9 28-3M136 90q-12-9-28-3',mayday:5.5,mieng:mieng2.cuoi('#4f1a22'),
  sau:'',ao:than2('#8a2d34','#661c23')+[...Array(16)].map((_,i)=>{const x=22+i*43%158,y=198+i*29%50;return `<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#dfc482" stroke-width="2.500"/><path d="M${x-3} ${y-3}h6v6h-6z" fill="#dfc482"/>`}).join('')+S('M82 150q18 14 36 0v20q-18 14-36 0z','#a64248')+N('M100 174v74','#dfc482',3)+N('M74 172q6 42 26 46 20-4 26-46','#e7c86b',6),
  truoc:S('M60 118q4 44 40 46 36-2 40-46-8 16-22 14-18-8-36 0-14 2-22-14z','#271e1b')+S('M86 128q14 5 28 0-3 12-14 12t-14-12z','#4f1a22')+S('M88 129q12 4 24 0l-2 5q-10 3-20 0z','#fff')+N('M70 56q14-11 32-9','#f5e1ce',6)+`<g fill="#ffffff2a" stroke="#cca543" stroke-width="4"><circle cx="79" cy="102" r="15"/><circle cx="121" cy="102" r="15"/><path d="M94 100q6-4 12 0" fill="none"/></g>`}];
+const vien=(d,c,w)=>N(d,c,w);
+DS.push(
+{ten:'Reviewer Ăn Sập',nen:'#d9843f',da:'#f0cba6',da2:'#d3a37b',da3:'#a06f4d',mieng:mieng2.cuoi(), 
+ sau:'',ao:than2('#f3e3b8','#d8c38c')+S('M64 176q36 30 72 0l12 5 6 69H46l6-69z','#3f7567')+S('M128 178l20 3 6 69h-22z','#2f5b50')+N('M66 176l-6 74M134 176l6 74','#2f5b50',5)+S('M82 206h36v28q-18 10-36 0z','#dcb768')+N('M92 214v14M92 214q-5 6 0 7M108 214v14M104 214v6M112 214v6M104 220h8','#3b2a1c',2.4),
+ truoc:S('M54 84q-4-46 46-46t46 46q-6-14-14-18-34 6-64 0-10 4-14 18z','#2a1c19')+S('M52 70q0-42 48-42t48 42q-46-14-96 0z','#e8b84a')+S('M112 29q36 6 36 41-10-4-22-5 0-24-14-36z','#c08f2c')+S('M52 70q46-16 96 0 14 6 18 12-60-14-114-2z','#8f3a2a')+N('M66 52q8-12 20-15','#fbe3a0',5)+S('M60 124q8 4 16 0M124 124q8 4 16 0','none')+C(70,122,8,'#e98f7b','opacity=".5"')+C(130,122,8,'#e98f7b','opacity=".5"')},
+{ten:'Cô Giáo Hạnh',nen:'#8fb0a0',da:'#f3d6c0',da2:'#d7ac93',da3:'#a87560',nu:1,mieng:mieng2.moi('#b84a4a'),
+ sau:S('M50 98q-8-66 50-66t50 66q6 40-2 62-48 18-96 0-8-22-2-62z','#3a2420')+S('M128 40q28 18 22 58 6 40-2 62l-22 8q14-66 2-128z','#251512'),
+ ao:than2('#a596c9','#8071a8')+S('M80 148q20 18 40 0v24q-20 14-40 0z','#b9acd8')+N('M100 174q24 14 40 40l8 36','#6a5b94',2.5)+[...Array(9)].map((_,i)=>{const x=36+i*47%120,y=206+i*23%40;return C(x-4,y,3.4,'#fff')+C(x+4,y,3.4,'#fff')+C(x,y-4,3.4,'#fff')+C(x,y+4,3.4,'#fff')+C(x,y,2.4,'#e3b755')}).join(''),
+ truoc:S('M54 96q-4-56 46-56t46 56q-8-28-24-38-26 22-68 38z','#3a2420')+N('M76 52q12-8 26-7','#6b4a42',5)+`<g fill="#ffffff2a" stroke="#8f3a2a" stroke-width="4"><rect x="62" y="88" width="33" height="26" rx="10"/><rect x="105" y="88" width="33" height="26" rx="10"/><path d="M95 97q5-3 10 0" fill="none"/></g>`+C(57,125,4,'#fefaf3')+C(143,125,4,'#fefaf3')},
+{ten:'Chú Tư Xe Ôm',nen:'#6f94a8',da:'#c08a62',da2:'#9b6845',da3:'#6d4429',may:'M66 90q12-8 25-3M132 90q-10-8-23-3',maymau:'#4d4542',mieng:mieng2.cuoi(),
+ sau:'',ao:than2('#5a7a4e','#42603a')+S('M78 168l22 34 22-34 10 4-12 78H80l-12-78z','#f1e7d3')+S('M34 206h32v7H34zM134 206h32v7h-32z','#e3b755')+N('M80 168l-14 82M120 168l14 82','#2f4528',3),
+ truoc:S('M55 100q-4-10 0-22l8 2-2 22zM145 100q4-10 0-22l-8 2 2 22z','#4d4542')+S('M50 82q-2-54 50-54t50 54q-48-14-100 0z','#f1e7d3')+S('M114 30q38 8 36 52-12-4-24-5 2-30-12-47z','#cfc0a0')+S('M42 88q52-22 116 0l-2 6q-56-16-112 0z','#b73d36')+N('M66 58q8-14 22-17','#fff',6)+N('M56 92q-2 50 44 60M144 92q2 50-44 60','#3b2a1c',3)+S('M76 126q12-12 24-4 12-8 24 4-12 4-24-1-12 5-24 1z','#4d4542')},
+{ten:'Gymer Bảo Tạ',nen:'#c25a48',da:'#d8a27a',da2:'#b57c55',da3:'#85552f',mayday:5.5,mieng:mieng2.cuoi(),
+ sau:'',ao:S('M0 250q-4-66 46-76l36-10h36l36 10q50 10 46 76z','#d8a27a')+S('M130 250q28-44 20-76l4 0q50 10 46 76z','#b57c55')+S('M66 168l-4 82h76l-4-82-14 2q-4 34-20 34t-20-34z','#23232c')+S('M126 169l8-1 4 82h-14q8-40 2-81z','#121219')+N('M40 196q-8 20-4 54M160 196q8 20 4 54','#85552f',3)+S('M84 222h32v6H84zM78 215h7v20h-7zM115 215h7v20h-7z','#e3b755'),
+ truoc:S('M54 80q-2-44 46-44t46 44l-8-10q-38-10-76 0z','#1f1718')+S('M60 48q4-20 18-22 4-10 20-8 20-6 28 8 14 4 14 24-40-12-80-2z','#1f1718')+N('M78 32q14-8 26-4','#57434a',5)+S('M53 70q47-16 94 0v13q-47-16-94 0z','#e9e2d0')+N('M92 68v11M100 67v11M108 68v11','#b73d36',3)+S('M146 74l14 6-6 6 8 8-16-2z','#cfc6b0')+S('M88 138h24l-4 9h-16z','#b57c55')},
+{ten:'DJ Mèo',nen:'#3b4a7a',da:'#f8e0d3',da2:'#e0b7a6',da3:'#b17c70',nu:1,mat:'#3f7f8a',maymau:'#b06a86',mayday:3,mieng:mieng2.chu('#d0567a'),
+ sau:S('M48 92q-6-58 52-58t52 58q12 44 2 74-20 8-30-2l-4-40H80l-4 40q-10 10-30 2-10-30 2-74z','#f0a5bb')+S('M134 44q22 18 18 48 12 44 2 74-20 8-30-2l-4-40q18-40 14-80z','#d27f9a'),
+ ao:than2('#1f8a8a','#166a6c')+S('M70 170q30 34 60 0l12 3q-14 48-42 48t-42-48z','#2aa3a0')+N('M88 190v28M112 190v28','#f1e7d3',4)+S('M46 214l16-6 6 14-16 6z','#e3b755'),
+ truoc:S('M54 98q-6-58 46-58t46 58q-6-20-14-26l-6 14-8-18-12 18-12-20-10 18-10-16-8 16-4-8q-6 8-8 22z','#f0a5bb')+N('M74 50q12-8 28-7','#fbd3df',5)+N('M50 100Q46 34 100 34t50 66','#23232c',8)+S('M60 44l0-30 26 18zM140 44l0-30-26 18z','#23232c')+S('M65 37l1-13 12 9zM135 37l-1-13-12 9z','#d0567a')+S('M42 90q18-4 18 20t-18 18q-10-19 0-38zM158 90q-18-4-18 20t18 18q10-19 0-38z','#d0567a')+S('M44 96q8-1 8 13t-8 13z','#8f2f50')},
+{ten:'Bác Sĩ Linh',nen:'#a9c9c4',da:'#f2d3b8',da2:'#d5a98a',da3:'#a5745a',nu:1,mieng:mieng2.cuoi('#8a2d34'),
+ sau:C(100,32,22,'#1f1819')+S('M112 14q12 6 10 24-6 14-18 14 14-18 8-38z','#0f0b0c')+S('M54 80q-6 38 4 50h84q10-12 4-50z','#1f1819'),
+ ao:than2('#fbfaf4','#d9dcd4')+S('M78 168l22 40 22-40 6 2-10 80H82l-10-80z','#5f9a94')+S('M72 169l22 81H70l-26-60 16-3-8-10zM128 169l-22 81h24l26-60-16-3 8-10z','#eef0ea')+N('M72 168q-6 40 10 54M128 168q8 30-2 46','#33475b',4.5)+C(124,220,9,'#33475b')+C(124,220,5,'#cfd8dc')+S('M144 208h20v5h-20z','#b73d36'),
+ truoc:S('M55 92q-6-52 45-52t45 52q-8-24-22-32-20 6-46 0-14 8-22 32z','#1f1819')+N('M100 41v16M78 46q12-6 22-5','#4a3d3f',4)+C(57,125,3.5,'#fefaf3')+C(143,125,3.500,'#fefaf3')},
+{ten:'Thám Tử Hẻm',nen:'#7d7a58',da:'#e2b994',da2:'#bd8f69',da3:'#8a5f41',may:'M66 94l24-7M134 86q-12-6-24 1',mayday:4.5,mieng:mieng2.nhech(),
+ sau:'',ao:than2('#b08a55','#8a693c')+S('M80 166l20 30 20-30 10 4-14 80H84l-14-80z','#f1e7d3')+S('M94 190h12l5 48-11 12-11-12z','#7a2a2e')+S('M70 158l26 40-18 28-42-46zM130 158l-26 40 18 28 42-46z','#c59f68')+S('M130 158l34 22-42 46-8-14z','#a07a48')+N('M20 236h42M140 236h40','#8a693c',4),
+ truoc:S('M56 98q-4-14 2-26h84q6 12 2 26l-8-18H64z','#2f211c')+S('M58 72q0-46 26-46 16 8 32 0 26 0 26 46z','#6d5232')+S('M122 26q20 4 20 46h-18q4-26-2-46z','#4f3a20')+S('M57 60h86v12H57z','#2b1f16')+S('M22 80q78-26 156 0-20 12-78 8-58 4-78-8z','#7d6040')+N('M94 142q18 10 34 2','#5b3a20',5)+S('M124 138l16-4 2 10-16 6z','#6d3f1f')+S('M136 122q14 0 13 14h-14z','#3b2414')},
+{ten:'Nữ Hoàng Bolero',nen:'#7a2d52',da:'#edc9ad',da2:'#cfa083',da3:'#9c6a52',nu:1,maymau:'#3a2026',mieng:mieng2.moi('#b01f3f'),
+ sau:S('M34 110q-14-34 12-52 4-40 54-40t54 40q26 18 12 52 10 30-14 44-18 10-28-4H76q-10 14-28 4-24-14-14-44z','#5a2a1c')+S('M130 24q24 10 24 34 26 18 12 52 10 30-14 44-18 10-28-4 26-60 6-126z','#3d1a10'),
+ ao:than2('#e3b755','#b98a2e')+S('M74 168q26 40 52 0l8 2q-8 52-34 52t-34-52z','#edc9ad')+[...Array(40)].map((_,i)=>C(16+i*37%170,196+i*17%52,i%4?1.8:3,i%2?'#fff3cf':'#fbe08a')).join('')+[...Array(9)].map((_,i)=>C(74+i*6.500,172+Math.sin(i/8*3.14)*26,4,'#dff0ee','stroke="#8fb0b0" stroke-width="1.500"')).join('')+S('M150 190q14-4 20 8l-10 40-14-4z','#2b2b33')+C(158,186,13,'#4a4a55')+N('M150 180l16 12M148 188l12 8','#8a8a96',2),
+ truoc:S('M54 90q-8-34 16-46 32-20 64 2 20 14 12 44-8-22-22-30-30 20-70 30z','#5a2a1c')+N('M70 46q18-14 40-8M62 62q6-12 18-16','#8f4c34',5)+S('M142 60q8-12 14 0 14 0 8 12 6 12-8 12-10 10-16-2-14-2-8-12-4-12 10-10z','#c9304f')+C(150,72,5,'#e3b755')+S('M50 122l7-6 7 6-7 18zM136 122l7-6 7 6-7 18z','#dff0ee')},
+{ten:'Anh Dev Đêm',nen:'#2f3b45',da:'#ecc9ab',da2:'#cba07f',da3:'#97694c',may:'M66 90q12-4 25-1M132 90q-10-4-23-1',mayday:4,mieng:N('M90 133q10-3 20 0','#8a4e48',3.600),
+ sau:S('M44 120q-6-90 56-92 62 2 56 92l-10 50H54z','#4a6b5a')+S('M124 34q38 18 32 86l-10 50h-16q20-80-6-136z','#355142'),
+ ao:than2('#5a7f6b','#43624f')+S('M66 162q34 40 68 0l8 8q-42 46-84 0z','#6d947f')+N('M86 192v34M114 192v30','#f1e7d3',4)+S('M80 226h40v24H80z','#4a6b5a')+N('M90 236l-6 5 6 5M110 236l6 5-6 5M103 234l-6 14','#a7e0c0',3),
+ truoc:S('M54 88q-4-46 46-46t46 46l-8-16-8 10-10-14-12 14-10-14-12 14-10-12-10 14z','#1c1619')+N('M70 116q8 5 18 1M112 117q10 4 18-1','#a57761',2.500)+`<g fill="#bfe6ff33" stroke="#1c1619" stroke-width="4.500"><rect x="60" y="86" width="35" height="28" rx="6"/><rect x="105" y="86" width="35" height="28" rx="6"/><path d="M95 97h10" fill="none"/></g>`+N('M66 94l10-4M111 94l10-4','#fff',2.500)+S('M88 146q12 4 24 0l-2 3q-10 3-20 0z','#97694c')},
+{ten:'Cơ Trưởng Khang',nen:'#5f8fc0',da:'#e6bd98',da2:'#c4946c',da3:'#906343',kocomat:1,mieng:mieng2.cuoi(),
+ sau:'',ao:than2('#1f2c47','#131c30')+S('M80 166l20 28 20-28 8 4-14 80H86l-14-80z','#fbfaf4')+S('M94 188h12l5 50-11 12-11-12z','#131c30')+S('M72 168l22 82H66l-26-66zM128 168l-22 82h28l26-66z','#2b3b5e')+S('M22 194l30-10 3 5-31 11zM24 204l30-10 3 5-31 11zM178 194l-30-10-3 5 31 11zM176 204l-30-10-3 5 31 11z','#e3b755')+S('M132 212l14-5 14 5-14 5z','#e3b755'),
+ truoc:S('M56 98q-4-12 0-24h88q4 12 0 24l-7-16H63z','#2a1d1a')+S('M60 90q16-4 36 0 2 24-16 26-20 0-20-26zM104 90q20-4 36 0 0 26-20 26-18-2-16-26z','#3a4a44')+N('M60 90q20-6 36 0h8q20-6 36 0','#e3b755',3.500)+S('M66 95l14-1-8 14q-6-4-6-13zM110 95l14-1-8 14q-6-4-6-13z','#7f9a90')+S('M46 60q-4-20 54-34 58 14 54 34-54-12-108 0z','#1f2c47')+S('M118 30q38 12 36 30-14-4-28-5 0-14-8-25z','#131c30')+S('M56 58q44-12 88 0v12H56z','#fbfaf4')+S('M54 70h92q4 10-4 14-42-12-84 0-8-4-4-14z','#0d1322')+S('M100 42l14 8-14 9-14-9z','#e3b755')},
+{ten:'Hoàng Tử K-Dream',nen:'#b79fd0',da:'#fae7dc',da2:'#e2bfb0',da3:'#b5877a',mat:'#3f6fa8',maymau:'#4d6f9c',mayday:3.6,mieng:mieng2.chu('#c86a74'),ham:'M60 84q0-42 40-42t40 42q1 28-11 46-14 21-29 21t-29-21Q58 114 60 84z',
+ sau:S('M46 94q-4-62 54-62t54 62l-2 42q-52 16-104 0z','#4f86c0'),
+ ao:than2('#f4f1ea','#d6cfe0')+S('M76 168l24 44 24-44 10 3-20 79H86l-20-79z','#fae7dc')+N('M82 156q18 12 36 0','#1b151e',7)+C(100,163,5,'#dcdce6')+N('M76 172q10 44 24 50 14-6 24-50','#c3c3d2',3)+S('M94 220h12l3 9-9 10-9-10z','#b79fd0')+[...Array(12)].map((_,i)=>C(26+i*53%150,204+i*19%42,2.4,'#b79fd0')).join(''),
+ truoc:S('M52 104q-10-66 48-68t48 68q-4-14-8-20-2-14-10-20-2 20-14 28 4-16-2-28-14 26-36 30 6-8 8-18-14 8-22 12-8 6-12 16z','#5e96d0')+N('M68 56q14-12 34-11M120 50q12 6 16 18','#a9d0f2',5)+S('M130 114l2.500 5 5.500.8-4 4 1 5.400-5-2.600-5 2.600 1-5.400-4-4 5.500-.8z','#e3b755')+N('M57 118v16','#dcdce6',3)+C(57,137,3.500,'#dcdce6')},
+{ten:'Ông Nội Cờ Tướng',nen:'#b99c6b',da:'#dfb491',da2:'#bb8c68',da3:'#8a6040',may:'M62 88q14-10 29-2M136 88q-13-10-29-2',maymau:'#f4f1ea',mayday:7,mieng:mieng2.nhech(),kocomat:1,
+ sau:'',ao:than2('#8b7355','#6d5840')+S('M84 160h32v18q-16 12-32 0z','#a08868')+N('M100 176v74','#5a4732',3)+N('M88 190h24M88 212h24M88 234h24','#5a4732',5)+C(150,216,19,'#f0dcae','stroke="#9a5a22" stroke-width="3"')+`<text x="150" y="223" text-anchor="middle" font-family="Bungee" font-size="17" fill="#b73d36">TƯ</text>`,
+ truoc:N('M68 102q10-8 22 0M110 102q10-8 22 0',MUC,3.600)+N('M60 110l-5 4M61 104l-6 0M140 110l5 4M139 104l6 0','#8a6040',2)+N('M72 66q28-8 56 0M78 56q22-6 44 0','#b98d6a',2.500)+N('M72 54q10-9 24-9','#f6dcc2',6)+S('M54 100q-8-22 4-34 0 16 2 34zM146 100q8-22-4-34 0 16-2 34z','#f4f1ea')+S('M74 122q14-6 26 0 12-6 26 0 6 10-4 12-12-4-22-4t-22 4q-10-2-4-12z','#fff')+S('M80 138q20 8 40 0 4 26-8 44-6 12-12 16-6-4-12-16-12-18-8-44z','#f4f1ea')+N('M94 150q2 20 5 34M107 150q-1 16-4 30','#d5cdbb',2.500)},
+{ten:'Đầu Bếp Lửa',nen:'#e0a24a',da:'#eab993',da2:'#c9906a',da3:'#965f3e',mayday:6,maymau:'#8a3a1c',mieng:mieng2.cuoi(),
+ sau:'',ao:than2('#fbfaf4','#d9d5c6')+S('M66 168l14 82h40l14-82-18 0q-16 14-32 0z','#f1ede0')+S('M80 156q20 18 40 0l6 12-20 14 4 22-10-6-10 6 4-22-20-14z','#b73d36')+[0,1,2].map(i=>C(80,206+i*17,4,'#3b2a1c')+C(120,206+i*17,4,'#3b2a1c')).join(''),
+ truoc:S('M55 100q-4-16 2-28h86q6 12 2 28l-8-18H63z','#8a3a1c')+S('M58 72V46q-22-6-14-26 10-16 28-8 12-16 32-8 18-10 30 4 22-2 24 16 2 14-16 18v30q-42-12-84 0z','#fff')+S('M126 6q8 0 12 6 18 0 20 14 2 14-16 18v28l-16-4q12-30 0-62z','#dcd7c8')+N('M76 58V44M100 55V38M122 58V44','#cfc9b8',3)+S('M56 66q44-12 88 0v12q-44-12-88 0z','#efeadb')+S('M100 124q14-10 26-2 12 4 18-10 2 26-20 24-14 0-24-6-10 6-24 6-22 2-20-24 6 14 18 10 12-8 26 2z','#a34822')},
+{ten:'Cô Dâu Chạy Show',nen:'#e3b7ae',da:'#f8ddca',da2:'#e0b59d',da3:'#b17d68',nu:1,mieng:mieng2.cuoi('#a01e32'),
+ sau:S('M30 250Q20 40 100 26q80 14 70 224z','#ffffff','opacity=".75"')+N('M30 250Q20 40 100 26q80 14 70 224','#f4ead8',4)+S('M52 90q-6 40 2 58h92q8-18 2-58z','#33211c'),
+ ao:S('M10 250q0-52 44-66l28-14h36l28 14q44 14 44 66z','#f8ddca')+S('M128 250q22-34 14-68l4 2q44 14 44 66z','#e0b59d')+S('M44 206q26-20 56 2 30-22 56-2l6 44H38z','#fffdf6')+N('M44 206q26-20 56 2 30-22 56-2','#e8dcc4',5,'stroke-dasharray="2 7"')+[...Array(9)].map((_,i)=>C(76+i*6,176+Math.sin(i/8*3.14)*14,3.400,'#fefaf3','stroke="#d9c9ae"')).join(''),
+ truoc:S('M54 94q-4-54 46-54t46 54q-10-28-28-34-6 16-24 20-26 0-40 14z','#33211c')+N('M78 50q12-6 24-5','#6b4a42',5)+[[60,56,'#d0567a'],[78,42,'#fff'],[98,36,'#e98f9f'],[120,40,'#fff'],[138,54,'#d0567a']].map(([x,y,c])=>[0,72,144,216,288].map(a=>C(x+7*Math.cos(a/57.3),y+7*Math.sin(a/57.3),5.500,c)).join('')+C(x,y,4,'#e3b755')).join('')+S('M88 50q-4-10-10-8M110 48q4-10 12-8','none')+C(57,125,4,'#e3b755')+C(143,125,4,'#e3b755')+N('M57 128v10M143 128v10','#fefaf3',3)},
+{ten:'Phi Hành Gia Rảnh',nen:'#1f2f4f',da:'#eec7a6',da2:'#cc9b77',da3:'#976a4b',mieng:mieng2.cuoi(),
+ sau:[...Array(16)].map((_,i)=>C(8+i*61%184,10+i*37%130,i%3?1.500:2.800,'#fff3cf')).join('')+C(100,96,80,'#f4f4f0')+S('M120 19q60 14 60 77t-56 76q34-76-4-153z','#c9ccd0')+C(100,96,64,'#6fa3b8')+C(28,100,11,'#c0573f')+C(172,100,11,'#9a3f2c'),
+ ao:than2('#f4f4f0','#c9ccd0')+S('M60 158q40 26 80 0l6 14q-46 28-92 0z','#c0573f')+S('M74 200h52v34H74z','#dfe3e4')+C(86,212,5,'#b73d36')+C(100,212,5,'#e3b755')+C(114,212,5,'#5b9a6b')+S('M80 222h40v6H80z','#33475b')+S('M26 206h22v14H26z','#b73d36')+S('M26 211l22 0 0 3-22 0z','#e3b755'),
+ truoc:S('M55 92q-4-50 45-50t45 50q-6-18-16-24-32 8-60 0-10 8-14 24z','#2f201c')+S('M92 46q8-14 20-8-6 4-4 10z','#2f201c')+N('M74 54q12-7 26-6','#5e463e',5)+`<circle cx="100" cy="96" r="64" fill="#bfe6ff22" stroke="#e8e8e2" stroke-width="7"/>`+N('M54 74q10-24 32-32M50 92l1-8','#fff',6)});
 return { DS, ve: (i, v = 2) => `<svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax meet">${nguoi(DS[i], v)}</svg>` };
 })();
 const TINH = [
@@ -407,7 +509,22 @@ const TINH = [
   { cho: 1, tru: .3, ngay: 5, noi: 'Sai một ml, tôi biết ngay.' },
   { cho: 1, ngay: 3, sz: 'L', noi: 'Như mọi khi.' },
   { cho: 1.15, ngay: 1, thich: ['Cà Phê Đen', 'Cà Phê Sữa'], noi: 'Đúng vị phin hồi đó nghen.' },
-  { cho: .88, boa: .5, tru: .15, ngay: 6, thich: ['Cà Phê Ngô Creamer', 'Cà Phê Kem Trứng', 'Cà Phê Kem Buôn Mê'], noi: 'Món nào mắc nhất, làm cho anh!' }
+  { cho: .88, boa: .5, tru: .15, ngay: 6, thich: ['Cà Phê Ngô Creamer', 'Cà Phê Kem Trứng', 'Cà Phê Kem Buôn Mê'], noi: 'Món nào mắc nhất, làm cho anh!' },
+  { cho: 1, ngay: 1, thich: ['Cà Phê Muối', 'Cà Phê Kem Trứng'], noi: 'Ngon là anh khen liền.' },
+  { cho: 1.2, ngay: 1, thich: ['Bạc Xỉu'], noi: 'Cô còn chồng bài chưa chấm.' },
+  { cho: .95, ngay: 1, thich: ['Cà Phê Đen', 'Cà Phê Sữa'], sz: 'L', noi: 'Ly bự nha con, chạy cả ngày.' },
+  { cho: .95, ngay: 2, thich: ['Cà Phê Đen'], sz: 'L', noi: 'Uống xong anh đi tập liền.' },
+  { cho: 1.1, ngay: 2, thich: ['Sữa Tươi Cà Phê', 'Bạc Xỉu Muối'], noi: 'Cho em... giống bữa trước.' },
+  { cho: .85, ngay: 3, thich: ['Cà Phê Sữa'], noi: 'Chị vừa xong ca trực.' },
+  { cho: 1.15, tru: .15, ngay: 3, thich: ['Cà Phê Đen'], noi: 'Ly này có manh mối.' },
+  { cho: .9, boa: .2, ngay: 3, thich: ['Cà Phê Kem Buôn Mê', 'Cà Phê Kem Trứng'], noi: 'Chị sắp lên sân khấu rồi cưng.' },
+  { cho: 1.3, ngay: 4, thich: ['Cà Phê Đen', 'Sữa Tươi Cà Phê'], sz: 'L', noi: 'Anh cần tỉnh tới ba giờ sáng.' },
+  { cho: .85, boa: .2, ngay: 4, thich: ['Phindi Hạnh Nhân', 'Bạc Xỉu'], noi: 'Quý khách vui lòng pha nhanh.' },
+  { cho: 1, ngay: 5, thich: ['Phindi Caramel', 'Cà Phê Sữa Tươi Bạc Hà'], noi: 'Cảm ơn quán đã làm việc chăm chỉ.' },
+  { cho: 1.5, ngay: 5, thich: ['Cà Phê Đen', 'Cà Phê Sữa'], sz: 'S', noi: 'Khoan, để ông đi nước này.' },
+  { cho: .8, tru: .2, ngay: 6, thich: ['Cà Phê Muối', 'Phin Ngô Tự Do'], noi: 'Lẹ em, bếp đang đỏ lửa!' },
+  { cho: .85, boa: .2, ngay: 6, thich: ['Phindi Caramel', 'Bạc Xỉu Muối'], noi: 'Đừng để dính váy chị nha.' },
+  { cho: 1.25, ngay: 7, thich: ['Cà Phê Ngô Creamer', 'Phin Ngô Tự Do'], noi: 'Trái Đất gọi, xin một ly.' }
 ];
 
 const DAM = { 'Syrup bạc hà': 4, 'Caramel': 3 };
@@ -458,6 +575,236 @@ const hinhMon = m => ANHMON[m.ten] ? `<img src="${ANH(ANHMON[m.ten])}" alt="">` 
 const hinhNL = t => VENL(t) || '';
 const LOAIKEM = { 'Kem muối': 'muoi', 'Kem golden': 'golden', 'Kem buôn mê': 'buonme' };
 
+/* ===== Trang trí tiệm: 5 bộ, mỗi bộ 20 món, cùng 20 vị trí nên trộn được ===== */
+const BO = ['Sài Gòn xưa', 'Vỉa hè xanh', 'Đà Lạt sương', 'Phố Hội', 'Tết sum vầy'];
+/* vị trí: tên chung, giá gốc, khung hình nhỏ, tên 5 món theo bộ */
+const CHO = [
+  ['Mái hiên', 200, '4 52 382 66', ['Mái bạt sọc xanh', 'Bạt dù xanh dương', 'Mái gỗ thông rêu', 'Mái ngói âm dương', 'Mái đỏ viền vàng']],
+  ['Bảng hiệu', 250, '84 4 222 60', ['Bảng vẽ tay', 'Hộp đèn mica', 'Bảng gỗ khắc', 'Hoành phi sơn son', 'Bảng hoa mai']],
+  ['Mặt quầy', 220, '100 226 206 112', ['Quầy ốp men ngọc', 'Xe đẩy inox', 'Quầy gỗ thông', 'Quầy chạm lam', 'Quầy đỏ triện vàng']],
+  ['Tường', 180, '16 96 358 206', ['Tường vôi xanh', 'Tường gạch trần', 'Vách ván thông', 'Tường vàng rêu', 'Tường hoa đào']],
+  ['Sàn', 180, '0 296 390 134', ['Sàn caro kem xanh', 'Gạch con sâu', 'Sàn gỗ mộc', 'Gạch tàu', 'Thảm đỏ đón khách']],
+  ['Đèn treo', 110, '100 100 60 66', ['Đèn chụp men', 'Bóng tròn đui treo', 'Đèn lồng vải', 'Đèn lồng lụa', 'Đèn lồng tua vàng']],
+  ['Dây trang trí', 90, '20 100 180 44', ['Dây cờ tam giác', 'Dây bóng màu', 'Dây hoa khô', 'Dây lồng đèn nhỏ', 'Dây bao lì xì']],
+  ['Bàn', 120, '18 322 92 74', ['Bàn sắt uốn', 'Bàn nhựa thấp', 'Bàn gốc thông', 'Bàn gỗ chân quỳ', 'Bàn khăn đỏ']],
+  ['Ghế', 90, '-4 346 52 66', ['Ghế đan dây', 'Ghế nhựa đỏ', 'Ghế đệm len', 'Đôn gốm', 'Đẩu sơn son']],
+  ['Dù che', 130, '-2 192 132 152', ['Dù kẻ sọc', 'Dù bạt hai màu', 'Dù vải tua rua', 'Dù giấy dầu', 'Dù lụa đỏ']],
+  ['Kệ', 120, '254 140 94 74', ['Tủ kính lọ bánh', 'Kệ ly nhựa', 'Kệ lọ mứt', 'Kệ gốm men', 'Kệ quà Tết']],
+  ['Bảng menu', 100, '52 124 68 74', ['Bảng phấn khung gỗ', 'Bìa giấy viết tay', 'Bảng treo dây gai', 'Cuộn giấy dó', 'Liễn đỏ chúc xuân']],
+  ['Bộ phin', 60, '118 188 54 52', ['Phin nhôm', 'Ấm nhôm móp', 'Phin gốm sương', 'Phin đồng', 'Phin sơn mài']],
+  ['Bình hoa', 60, '250 184 48 56', ['Cúc vàng lon sữa', 'Mười giờ lon bia', 'Cẩm tú cầu', 'Sen bình gốm', 'Thược dược']],
+  ['Chậu cây lớn', 120, '318 204 74 146', ['Trầu bà lá lớn', 'Bông giấy', 'Thông con', 'Chum sen', 'Cây quất']],
+  ['Tranh', 80, '170 132 68 66', ['Tranh xe lam', 'Lịch bloc', 'Tranh đồi thông', 'Tranh cầu mái ngói', 'Tranh cá chép']],
+  ['Góc nhạc', 90, '180 194 60 46', ['Radio cassette', 'Loa kéo', 'Máy hát đĩa', 'Trống nhỏ', 'Loa nhạc xuân']],
+  ['Treo hiên', 70, '296 100 52 64', ['Chuông đồng', 'Lồng chim', 'Chuông gió tre', 'Chuông gốm', 'Chùm pháo giấy']],
+  ['Thú cưng', 150, '118 336 78 58', ['Mèo mướp', 'Cún vàng', 'Cừu nhỏ', 'Mèo tam thể', 'Cún áo gấm']],
+  ['Món điểm nhấn', 400, '222 318 168 112', ['Xe tay ga cổ', 'Xe bánh mì', 'Xe đạp chở hoa', 'Thuyền hoa đăng', 'Cây mai vàng']]
+];
+const HESO = [1, 1, 1.25, 1.5, 1.8], giaDo = (b, v) => Math.round(CHO[v][1] * HESO[b] / 5) * 5000;
+const DO = (() => {
+  const K = '#3b2a1c', p = (d, f, w = 2) => `<path d="${d}" fill="${f}"${w ? ` stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"` : ''}/>`, n = (d, f) => p(d, f, 0), l = (d, c = K, w = 2) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, c = (x, y, r, f, w = 1.6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${w ? ` stroke="${K}" stroke-width="${w}"` : ''}/>`, r = (x, y, w, h, f, s = 2) => p(`M${x} ${y}h${w}v${h}h-${w}z`, f, s),
+    m = (k, f) => Array.from({ length: k }, (_, i) => f(i)).join(''), t = (x, y, s, f, chu, ho = 'Bungee') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="${ho}" font-size="${s}" fill="${f}">${chu}</text>`,
+    hoa = (x, y, s, f, g = '#e3b755') => m(5, i => c(+(x + s * .62 * Math.cos(i * 1.257)).toFixed(1), +(y + s * .62 * Math.sin(i * 1.257)).toFixed(1), s * .46, f, 0)) + c(x, y, s * .3, g, 0),
+    la = (x, y, s, g, f) => `<g transform="translate(${x} ${y}) rotate(${g}) scale(${s})">${p('M0 0q8-12 24-8-4 16-24 8z', f, 1.4 / s)}</g>`, doi = (x, f) => f(0) + `<g transform="translate(${x} 0)">${f(1)}</g>`;
+  const cong = (y0, d) => `M6 ${y0}Q100 ${y0 + d} 195 ${y0 + 4}T384 ${y0}`, tren = (k, f) => m(k, i => { const x = 18 + i * 354 / (k - 1), u = x < 195 ? (x - 6) / 189 : (x - 195) / 189, y = x < 195 ? 108 + 28 * u * (1 - u) * 1 + 4 * u : 112 + (-28) * u * (1 - u) * .2 - 4 * u; return f(x, y + 2, i); });
+  const phin = (a, b, k) => p('M132 232h26l-2 5h-22z', b) + p('M136 214h18l-2 18h-14z', k) + p('M128 210h34v5h-34z', a) + p('M133 200h24l-1 10h-22z', a) + p('M135 197h20v4h-20z', b) + c(145, 195, 2.4, b);
+  const xe2 = '';
+  return [
+    [ // mái hiên
+      p('M20 62h350l14 34H6z', '#fbf1dc') + m(5, i => n(`M${22 + i * 74} 63h33l${2 + i} 32h-36z`, '#3f7567')) + m(10, i => p(`M${6 + i * 37.8} 96h37.8v6a18.9 12 0 0 1-37.8 0z`, i % 2 ? '#fbf1dc' : '#3f7567')) + l('M20 62h350'),
+      p('M16 60q90 12 179 2t179-2l10 40q-60 14-120 4-70 12-138 2-60 10-120-4z', '#4a7fa8') + l('M80 66l-10 38M150 66l-4 40M240 62l6 44M310 64l12 40', '#33607f', 2) + l('M20 64q90 10 175 2t175-2', '#8fb6d1', 3) + l('M6 100l-6 12M384 100l6 12'),
+      p('M22 58h346l16 42H6z', '#a9754a') + l('M18 72h354M12 86h366', '#7d5230', 2) + l('M80 58l-8 14M170 72l-4 14M260 58l4 14M330 72l6 14M120 86l-3 14M300 86l4 14', '#7d5230', 2) + n('M22 58q20 10 44 2 30 12 62 0zM250 58q26 14 60 2 22 8 40-2z', '#8fa673') + p('M4 100h382v7H4z', '#8a5c38'),
+      p('M24 56h342l20 44H4z', '#c2603f') + m(4, j => l(m(16, i => `M${22 - j * 5 + i * (22 + j * .7)} ${64 + j * 11}q${6} 9 ${12 + j * .5} 0`), '#7e3522', 2.4)) + p('M20 52h350v8H20z', '#8f3f28') + p('M20 52q-10-12-16-8 2 10 16 16zM370 52q10-12 16-8-2 10-16 16z', '#8f3f28') + p('M2 100h386v6H2z', '#7d5230'),
+      p('M20 60h350l14 36H6z', '#b3392c') + l('M66 60l-6 36M112 60l-4 36M158 60l-2 36M204 60v36M250 60l3 36M296 60l5 36M340 60l7 36', '#8a271d', 2) + p('M6 96h378v8H6z', '#e3b755') + m(24, i => l(`M${14 + i * 15.8} 104v9`, '#e3b755', 3)) + hoa(60, 78, 9, '#f3d37a', '#b3392c') + hoa(195, 78, 9, '#f3d37a', '#b3392c') + hoa(330, 78, 9, '#f3d37a', '#b3392c')],
+    [ // bảng hiệu
+      p('M100 14h190v44H100z', '#dcb768') + r(105, 19, 180, 34, '#2f5b50') + l('M116 46q12-22 24 0M250 46q12-22 24 0', '#dcb768', 2) + t(195, 45, 25, '#fbe7bd', 'TỰ DO') + l('M130 14V4M260 14V4'),
+      p('M96 12h198v46H96z', '#e9ebe8') + r(102, 18, 186, 34, '#c8402f') + n('M102 18h186v9H102z', '#dd6a55') + t(195, 45, 25, '#fff', 'TỰ DO') + c(110, 35, 3, '#fbe08a') + c(280, 35, 3, '#fbe08a'),
+      p('M98 18q40-8 96-4t100 0q6 20-2 42-50 6-98 2t-96 0q-8-18 0-40z', '#b98455') + l('M108 26q60-6 170 0M106 50q70 6 178-1M112 38q10-3 18 0M262 38q10-3 18 0', '#8a5c38', 1.8) + t(195, 46, 25, '#3b2a1c', 'TỰ DO') + la(98, 24, .8, -30, '#8fa673') + la(98, 24, .8, 40, '#7d9a62') + l('M140 14l-8-10M250 14l8-10', '#c9b083', 2.4),
+      p('M92 16q-8 20 0 42h206q8-22 0-42z', '#e3b755') + r(102, 20, 186, 34, '#7a2320') + l('M108 26h174M108 48h174', '#e3b755', 1.6) + t(195, 46, 24, '#f3cf6e', 'TỰ DO') + p('M92 16q-10-8-4-12 8 2 10 12zM298 16q10-8 4-12-8 2-10 12z', '#e3b755'),
+      p('M98 14h194v44H98z', '#b3392c') + l('M104 20h182v32H104z', '#e3b755', 2) + t(195, 45, 24, '#fbe08a', 'TỰ DO') + l('M92 60q10-26 26-40M298 60q-8-22-24-42', '#6d4a30', 3) + [[92, 54], [100, 38], [112, 24], [120, 12], [296, 52], [288, 34], [276, 20]].map((a, i) => hoa(a[0], a[1], 8, '#f0c13c', '#b3392c')).join('')],
+    [ // mặt quầy
+      r(118, 246, 154, 82, '#8fb5a5') + m(6, j => m(3, i => l(`M${118 + j * 25.7} ${246 + i * 27.3}h25.7v27.3h-25.7z`, '#5f8a7b', 1.6))) + m(5, j => n(`M${130 + j * 26} ${279}l6 8-6 8-6-8z`, '#fbf1dc')) + p('M110 236h170v11H110z', '#fbf1dc'),
+      r(120, 246, 150, 66, '#dfe4e4') + l('M126 256h138M126 300h138', '#a9b3b5', 2) + n('M132 262l22 0-14 32h-14z', '#f4f7f7') + r(166, 262, 58, 30, '#c8402f') + t(195, 283, 13, '#fff', 'CÀ PHÊ') + p('M110 236h170v11H110z', '#eef1f0') + c(146, 318, 11, '#3a3230') + c(146, 318, 4, '#dfe4e4') + c(244, 318, 11, '#3a3230') + c(244, 318, 4, '#dfe4e4'),
+      r(118, 246, 154, 82, '#c9965f') + l('M140 246v82M164 246v82M190 246v82M216 246v82M242 246v82', '#8a5c38', 2) + l('M150 262q4 6 0 12M202 290q5 7 0 14M254 264q4 6 0 12M128 300q4 6 0 12', '#a9754a', 2) + p('M108 234q86-6 174 0v13H108z', '#dbb183'),
+      r(118, 246, 154, 82, '#e2ab45') + r(126, 254, 138, 66, '#7d4a2c') + m(3, i => p(`M${132 + i * 44} 260h38v54h-38z`, '#e2ab45', 1.6) + l(`M${132 + i * 44} 287h38M${151 + i * 44} 260v54M${139 + i * 44} 268h24v38h-24z`, '#7d4a2c', 2)) + p('M110 236h170v11H110z', '#7d4a2c'),
+      r(118, 246, 154, 82, '#b3392c') + l('M126 254h138v66H126z', '#e3b755', 2.4) + c(195, 287, 24, '#e3b755') + c(195, 287, 19, '#b3392c', 1) + t(195, 296, 22, '#fbe08a', 'XUÂN', 'Bungee').replace('font-size="22"', 'font-size="11"').replace('y="296"', 'y="291"') + l('M134 262h10v10M256 262h-10v10M134 312h10v-10M256 312h-10v-10', '#e3b755', 2) + p('M110 236h170v11H110z', '#e3b755')],
+    [ // tường
+      r(20, 100, 350, 200, '#b9d0c4') + n('M21 248h348v51H21z', '#86a899') + l('M20 248h350', '#5f8a7b', 2) + n('M40 120q14-8 26 0t20 4q-10 12-24 8-20 2-22-12zM300 214q18-8 30 2-8 12-30 8z', '#cfe0d6'),
+      r(20, 100, 350, 200, '#c98a6a') + l(m(11, j => `M20 ${118 + j * 18}h350` + m(10, i => `M${(j % 2 ? 38 : 20) + i * 36} ${100 + j * 18}v18`)), '#e3bfa2', 1.6),
+      r(20, 100, 350, 200, '#e0c397') + l('M20 128h350M20 156h350M20 184h350M20 212h350M20 240h350M20 268h350', '#b98f5e', 1.8) + l('M80 100v28M210 128v28M130 156v28M290 156v28M60 184v28M240 212v28M330 240v28M150 268v32', '#b98f5e', 1.8) + m(6, i => l(`M${50 + i * 56} ${112 + i * 47 % 170}q6-4 12 0`, '#b98f5e', 1.6)),
+      r(20, 100, 350, 200, '#ecc15c') + n('M21 270q40-14 70 0t80-4 90 6 108-6v33H21z', '#c79a46') + n('M300 101q20 30 50 24l19-4v-20zM21 101h46q-10 18-46 20z', '#8fa673') + n('M150 116q18-8 34 0-10 10-34 0zM60 220q16-8 26 0-8 8-26 0z', '#f4d68a'),
+      r(20, 100, 350, 200, '#f6e3d4') + l('M20 230q60-20 90-60t70-50M370 210q-50-10-80-40t-20-60', '#8a5c4a', 3) + [[44, 214], [70, 196], [98, 170], [120, 146], [150, 130], [172, 118], [350, 204], [318, 188], [292, 168], [276, 140], [272, 116], [60, 232], [330, 222]].map(a => hoa(a[0], a[1], 9, '#e98f9f', '#b3392c')).join('') + n('M21 282h348v17H21z', '#c0574a')],
+    [ // sàn
+      r(-80, 300, 550, 134, '#f1e6cc') + m(4, j => m(8, i => (i + j) % 2 ? '' : n(`M${195 + (i - 4) * (52 + j * 12)} ${300 + [0, 26, 58, 96][j]}h${52 + j * 12}l${(i - 3.5) * 5} ${[26, 32, 38, 40][j]}h-${58 + j * 12}z`, '#9cbcae'))) + l('M-80 300h550'),
+      r(-80, 300, 550, 134, '#d8c6a6') + m(6, j => l(m(14, i => `M${-4 + i * 30 + (j % 2) * 15} ${304 + j * 21}l8 5-8 10 8 5h12l-6-5 6-10-6-5z`), '#b39d78', 1.8)) + l('M-80 300h550'),
+      r(-80, 300, 550, 134, '#b98455') + l('M-80 322h550M-80 348h550M-80 378h550M-80 408h550', '#8a5c38', 2) + l('M70 300v22M220 322v26M120 348v30M310 348v30M40 378v30M250 378v30M160 408v22M340 300v22', '#8a5c38', 2) + l('M-80 300h550'),
+      r(-80, 300, 550, 134, '#c4694a') + l('M-80 324h550M-80 354h550M-80 392h550', '#e0a084', 2.4) + l(m(9, i => `M${195 + (i - 4) * 48} 300L${195 + (i - 4) * 74} 434`), '#e0a084', 2.4) + n('M30 330h40v14H30zM250 362h52v18h-52z', '#a9553a') + l('M-80 300h550'),
+      r(-80, 300, 550, 134, '#ead9ba') + l('M-80 336h550M-80 380h550', '#cbb48c', 2) + p('M138 328h114l46 106H92z', '#b3392c') + l('M146 332h98M150 336l-42 98M240 336l42 98', '#e3b755', 2.4) + l('M-80 300h550')],
+    [ // đèn treo
+      doi(132, () => l('M130 100v22') + p('M112 146q2-24 18-24t18 24z', '#3f7567') + c(130, 148, 6, '#fff0b8') + l('M118 138q2-9 8-11', '#a9d0c2', 2)),
+      doi(132, () => l('M130 100v28') + r(125, 124, 10, 9, '#4a3a30') + c(130, 143, 11, '#ffe9a0') + l('M126 142q4-6 8 0', '#d98a3d', 1.8)),
+      doi(132, () => l('M130 100v16') + p('M114 118q16-7 32 0l4 28q-20 7-40 0z', '#f4ead2') + l('M121 116l-2 32M130 114v36M139 116l2 32', '#d5c4a0', 1.6) + c(130, 151, 3, '#a9754a')),
+      doi(132, i => l('M130 100v14') + p('M124 114h12v4h-12zM124 150h12v4h-12z', '#7d4a2c') + p('M130 118q22 4 20 16t-20 16q-22-4-20-16t20-16z', i ? '#e2964a' : '#4f7fa8') + l('M130 118v32M130 118q-13 16 0 32M130 118q13 16 0 32', i ? '#a9622a' : '#2f5478', 1.6) + l('M130 154v10', '#c8402f', 3)),
+      doi(132, () => l('M130 100v12') + p('M122 112h16v4h-16zM122 146h16v4h-16z', '#e3b755') + p('M130 116q24 0 22 15t-22 15q-24 0-22-15t22-15z', '#c0392b') + l('M130 116v30M121 117q-9 14 0 28M139 117q9 14 0 28', '#e3b755', 1.6) + l('M126 150v12M130 150v14M134 150v12', '#e3b755', 2))],
+    [ // dây trang trí
+      l(cong(108, 14)) + tren(13, (x, y, i) => p(`M${x - 8} ${y}h16l-8 17z`, ['#c0573f', '#dcb768', '#3f7567', '#fbf1dc'][i % 4], 1.6)),
+      l(cong(108, 14)) + tren(15, (x, y, i) => r(x - 2.5, y, 5, 4, '#4a3a30', 1) + c(x, y + 9, 5.5, ['#e0634a', '#f0c13c', '#5b9a6b', '#4a7fa8'][i % 4], 1.4)),
+      l(cong(108, 14), '#a9885a', 2.4) + tren(13, (x, y, i) => i % 2 ? l(`M${x} ${y}v9`, '#8a7a4a', 1.8) + c(x, y + 10, 3.6, '#fff0b8', 1.2) : hoa(x, y + 6, 7, i % 4 ? '#b9a3cf' : '#8f9fd0', '#f3e6c4') + l(`M${x} ${y}v3`, '#8a7a4a', 2)),
+      l(cong(108, 14)) + tren(11, (x, y, i) => l(`M${x} ${y}v3`) + p(`M${x} ${y + 3}q9 2 8 8t-8 8q-9-2-8-8t8-8z`, ['#c8402f', '#e2ab45', '#4f7fa8', '#6b8f5a', '#a0548a'][i % 5], 1.5) + l(`M${x} ${y + 19}v5`, '#e2ab45', 2)),
+      l(cong(108, 14), '#e3b755', 2.4) + tren(12, (x, y, i) => i % 2 ? hoa(x, y + 6, 7, '#f0c13c', '#b3392c') : r(x - 6, y + 1, 12, 18, '#b3392c', 1.6) + c(x, y + 8, 2.8, '#e3b755', 0))],
+    [ // bàn
+      l('M64 346v36M64 382l-18 8M64 382l18 8M64 360q-12 6-8 14M64 360q12 6 8 14', '#33475b', 3.4) + p('M24 338h80v8H24z', '#fbf1dc') + p('M56 324h14l-2 14h-10z', '#5a3a28'),
+      l('M34 348l-4 34M94 348l4 34', '#33607f', 6) + p('M26 338h76v11H26z', '#4a7fa8') + n('M30 340h68v3H30z', '#8fb6d1') + p('M44 326h12l-2 12h-8zM72 326h12l-2 12h-8z', '#6b4330'),
+      p('M36 344h56l6 44H30z', '#8a5c38') + l('M48 350l-3 34M64 350v36M80 350l3 34', '#6b4330', 2.4) + `<ellipse cx="64" cy="342" rx="36" ry="8" fill="#e0c397" stroke="${K}" stroke-width="2"/><ellipse cx="64" cy="342" rx="22" ry="4.500" fill="none" stroke="#b98f5e" stroke-width="1.600"/>` + p('M58 324h13l-2 14h-9z', '#f1e7d3'),
+      l('M36 348q-10 18 0 36M92 348q10 18 0 36', '#7d4a2c', 6) + p('M22 338h84v10H22z', '#8f4f2c') + l('M34 354h60', '#7d4a2c', 3) + p('M52 328h22v10H52z', '#4f7fa8') + c(80, 333, 4.5, '#f1e7d3'),
+      p('M26 340h76l8 46H18z', '#b3392c') + l('M20 380h88', '#e3b755', 3) + p('M22 336h84v7H22z', '#c8503f') + p('M46 326q18-8 36 0v10H46z', '#e3b755') + l('M64 322v14M48 331h32', '#b3392c', 2)],
+    [ // ghế
+      doi(94, () => l('M10 372l-4 32M34 372l4 32M10 372q-4-20 0-22h24q4 2 0 22', '#33475b', 3) + p('M4 370h36v7H4z', '#dcb768') + l('M12 352v18M18 351v19M25 351v19M31 352v18', '#dcb768', 2.4)),
+      doi(94, () => p('M9 372h26l5 32h-7l-3-20H14l-3 20H4z', '#c8402f') + p('M5 366h34v8H5z', '#dd6a55') + c(22, 370, 2, '#8a271d', 0)),
+      doi(94, () => l('M10 378l-3 26M34 378l3 26', '#8a5c38', 5) + p('M4 372h36v7H4z', '#b98455') + p('M6 372q-2-10 6-10h20q8 0 6 10z', '#7f94c9') + l('M12 366q4 3 8 0t8 0 6 0', '#dfe5f5', 1.8)),
+      doi(94, () => p('M10 366h24q9 18 0 38H10q-9-20 0-38z', '#f3efe2') + l('M8 374h28M8 396h28', '#4f7fa8', 2.4) + l('M14 386q4-6 8 0t8 0', '#4f7fa8', 2) + `<ellipse cx="22" cy="366" rx="13" ry="4" fill="#dfe8ee" stroke="${K}" stroke-width="2"/>`),
+      doi(94, () => l('M11 374l-4 30M33 374l4 30M10 390h24', '#8a271d', 4.5) + p('M4 366h36v9H4z', '#b3392c') + l('M9 370.500h26', '#e3b755', 2))],
+    [ // dù
+      l('M64 218v120', '#7a6a58', 4) + p('M4 236q8-34 60-36t60 36q-10-7-20 0-10-7-20 0-10-7-20 0-10-7-20 0-10-7-20 0-10-7-20 0z', '#fbf1dc') + p('M24 236q6-28 40-36-20 12-20 36-10-7-20 0zM64 236V200q18 10 20 36-10-7-20 0z', '#c0573f') + c(64, 198, 3, '#dcb768'),
+      l('M64 212v126', '#8a9496', 4) + p('M2 232L64 200l62 32q-30 8-62 8t-62-8z', '#4a7fa8') + p('M64 200l30 17 32 15q-30 8-62 8z', '#c8402f') + l('M64 200l-28 38M64 200l28 38', K, 1.4) + c(64, 198, 3, '#fff'),
+      l('M64 216v122', '#8a5c38', 5) + p('M6 232q12-30 58-32t58 32z', '#f4ead2') + l('M36 232q4-22 28-32M92 232q-4-22-28-32M64 232v-32', '#d5c4a0', 1.8) + m(20, i => l(`M${10 + i * 5.7} 233v8`, '#c9b083', 2)),
+      l('M64 214v124', '#7d4a2c', 4) + p('M4 230q60-60 120 0-60 14-120 0z', '#d98a4a') + l(m(9, i => `M64 201L${10 + i * 13.5} ${231 + Math.sin(i / 8 * 3.14) * 5}`), '#9a5a22', 1.5) + hoa(40, 222, 7, '#fbf1dc', '#c8402f') + hoa(88, 222, 7, '#fbf1dc', '#c8402f') + l('M64 201v-6', K, 3),
+      l('M64 214v124', '#8a271d', 4) + p('M4 234q10-34 60-34t60 34z', '#b3392c') + p('M4 232h120v6H4z', '#e3b755') + m(9, i => l(`M${12 + i * 13} 238v9`, '#e3b755', 2.4)) + l('M64 200v32M64 200q-24 8-28 32M64 200q24 8 28 32', '#8a271d', 1.8) + c(64, 197, 4, '#e3b755')],
+    [ // kệ
+      r(262, 150, 78, 56, '#8a5c38') + r(267, 155, 68, 46, '#dcebe6') + l('M267 178h68M301 155v46', '#8a5c38', 3) + [272, 286, 306, 320].map((x, i) => r(x, 164, 11, 13, ['#e3b45a', '#c96a4a', '#f1e7d3', '#8fae97'][i], 1.4) + r(x, 187, 11, 13, ['#f1e7d3', '#e3b45a', '#8fae97', '#c96a4a'][i], 1.4)).join('') + l('M271 158l8 8', '#fff', 2),
+      l('M264 148v60M338 148v60', '#9aa5a8', 4) + p('M260 174h82v5h-82zM260 202h82v5h-82z', '#dfe4e4') + m(5, i => p(`M${267 + i * 14} 158h11l-2 16h-7z`, ['#e0634a', '#f0c13c', '#5b9a6b', '#4a7fa8', '#fff'][i], 1.4)) + m(4, i => p(`M${268 + i * 18} 186h13l-2 16h-9z`, '#f4f7f7', 1.4)),
+      l('M272 142v32M330 142v32', '#c9b083', 2.4) + p('M260 172h82v6h-82zM260 202h82v6h-82z', '#b98455') + m(4, i => r(266 + i * 19, 158, 13, 14, ['#b0486a', '#e2964a', '#7a5aa0', '#c8402f'][i], 1.5) + r(267 + i * 19, 154, 11, 4, '#f4ead2', 1.3)) + p('M268 202q0-14 8-14t8 14zM296 202v-12h18v12z', '#8fa673', 1.5) + hoa(328, 194, 9, '#8f9fd0'),
+      l('M264 148v60M338 148v60', '#7d4a2c', 4) + p('M260 174h82v5h-82zM260 202h82v5h-82z', '#8f4f2c') + p('M268 174q-6-8 2-14v-4h8v4q8 6 2 14z', '#f3efe2', 1.5) + l('M267 166h14', '#4f7fa8', 2) + p('M294 174q-4-6 0-10h14q4 4 0 10z', '#4f7fa8', 1.5) + p('M322 174q-6-10 2-14l0-6h6v6q8 4 2 14z', '#6b8f5a', 1.5) + p('M270 202q-6-12 10-14 16 2 10 14zM304 202v-10h24q-2 8-8 10z', '#c4694a', 1.5),
+      l('M264 148v60M338 148v60', '#8a271d', 4) + p('M260 174h82v5h-82zM260 202h82v5h-82z', '#b3392c') + r(268, 158, 16, 16, '#5b7f4a', 1.6) + l('M276 158v16M268 166h16', '#e9d9a0', 2) + r(290, 158, 16, 16, '#5b7f4a', 1.6) + l('M298 158v16M290 166h16', '#e9d9a0', 2) + p('M316 174v-12h16v12z', '#e3b755', 1.6) + r(268, 188, 26, 14, '#e3b755', 1.6) + l('M281 188v14', '#b3392c', 3) + p('M304 202q-4-10 4-12h12q8 2 4 12z', '#c0392b', 1.6) + l('M306 196h20', '#e3b755', 2)],
+    [ // menu
+      r(58, 130, 54, 62, '#8a5c38') + r(63, 135, 44, 52, '#33413b') + t(85, 149, 9, '#fbf1dc', 'MENU') + l('M70 158h20M70 166h24M70 174h16M96 158h6M98 166h4M96 174h6', '#d9e4dc', 1.8),
+      p('M58 134l52-4 3 58-54 4z', '#c9a16a') + `<g transform="rotate(-4 85 160)">${t(85, 148, 9, '#3b2a1c', 'CÀ PHÊ')}${l('M66 158h26M66 167h22M66 176h26M98 158h6M98 167h6M98 176h6', '#8a271d', 2)}</g>` + n('M78 126h16v7H78z', '#e9ebe8'),
+      l('M66 136L85 124l19 12', '#c9b083', 2.6) + r(58, 136, 54, 56, '#dbb183') + r(63, 141, 44, 46, '#4a5a52') + t(85, 154, 9, '#fbf1dc', 'MENU') + l('M70 162h18M70 170h22M70 178h16M96 162h6M98 170h4', '#e6eee6', 1.8) + la(106, 140, .5, -20, '#8fa673'),
+      p('M62 134h46v54H62z', '#f4e6c4') + p('M56 128h58v7H56zM56 186h58v7H56z', '#7d4a2c') + l('M72 144v34M80 144v28M90 144v34M98 144v24', '#3b2a1c', 2.4) + r(66, 172, 8, 8, '#c8402f', 1),
+      r(60, 128, 20, 62, '#b3392c') + r(90, 128, 20, 62, '#b3392c') + l('M63 131h14v56H63zM93 131h14v56H93z', '#e3b755', 1.4) + ['PHÚC', 'LỘC'].map((w, k) => `<text font-family="Bungee" font-size="9.500" fill="#fbe08a" text-anchor="middle">${[...w].map((q, i) => `<tspan x="${70 + k * 30}" y="${(w.length > 3 ? 145 : 150) + i * 12}">${q}</tspan>`).join('')}</text>`).join('')],
+    [ // bộ phin
+      phin('#d5dadb', '#a9b3b5', '#f4f7f7'), p('M130 214q14-6 28 0l4 22h-36z', '#cfd6d8') + p('M162 218l8-6 2 4-8 10z', '#cfd6d8') + l('M132 214q12-20 24 0') + c(144, 209, 2.6, '#4a3a30') + l('M136 222q-2 6 0 10', '#fff', 2),
+      phin('#dfe5ea', '#8f9fb8', '#f4f1ea'), phin('#d99a4a', '#a9622a', '#f3e6c8'), phin('#b3392c', '#e3b755', '#fbf1dc')],
+    [ // bình hoa
+      l('M268 216l-6-14M274 216v-18M280 216l6-14', '#5b7f4a', 2.4) + hoa(260, 199, 10, '#f0c13c', '#9a5a22') + hoa(274, 193, 10, '#f0c13c', '#9a5a22') + hoa(288, 199, 10, '#f0c13c', '#9a5a22') + r(264, 214, 20, 22, '#fbf1dc') + r(264, 219, 20, 10, '#c0573f', 1.2),
+      l('M268 216l-8-6M274 216v-10M280 216l8-6', '#5b7f4a', 2.4) + hoa(258, 208, 8, '#e0528a') + hoa(270, 203, 8, '#f0c13c', '#c8402f') + hoa(283, 204, 8, '#e0634a') + hoa(290, 210, 7, '#e0528a') + r(265, 214, 18, 22, '#6b9a5a') + n('M266 220h16v8h-16z', '#f4f7f7'),
+      la(262, 214, .8, 170, '#7d9a62') + la(286, 214, .8, 10, '#7d9a62') + [[262, 206], [274, 200], [286, 206], [268, 196], [281, 196]].map((a, i) => c(a[0], a[1], 9, i % 2 ? '#7f94c9' : '#a3b1dd', 1.2)).join('') + [[260, 204], [272, 198], [284, 204], [268, 194], [282, 195]].map(a => hoa(a[0], a[1], 5, '#dfe5f5', '#7f94c9')).join('') + p('M264 214h20l3 22h-26z', '#f4f1ea'),
+      l('M272 214q-4-10-8-14M276 214q2-12 8-18', '#5b7f4a', 2.6) + p('M264 202q-10-6-6-14 4 0 6 4 2-6 4-6 4 6 2 8 6-2 6 0-2 8-12 8z', '#e98f9f', 1.6) + p('M284 198q-6-4-4-10l4 3 3-6 3 6 4-2q2 8-10 9z', '#f3b9c2', 1.6) + p('M268 214h12v4q10 8 0 18h-12q-10-10 0-18z', '#4f7fa8') + l('M264 226q5-5 10 0t10 0', '#f3efe2', 1.8),
+      l('M268 216l-6-10M274 216v-14M280 216l6-10', '#5b7f4a', 2.4) + hoa(260, 203, 12, '#c0392b') + hoa(275, 196, 12, '#e98f9f') + hoa(289, 204, 12, '#e2964a', '#8a271d') + p('M264 214h20l-3 22h-14z', '#e3b755') + l('M267 224h14', '#b3392c', 3)],
+    [ // chậu cây
+      l('M354 316q-2-40-6-60M354 316q6-30 14-50M354 316q-14-20-22-26', '#4f6f42', 3) + [[348, 256, 1.5, -100], [334, 290, 1.3, 190], [368, 266, 1.4, -40], [352, 280, 1.3, -160], [360, 292, 1.3, -10], [344, 240, 1.4, -60]].map(a => la(a[0], a[1], a[2], a[3], '#6b8f5a')).join('') + p('M334 314h42l-5 30h-32z', '#c0573f') + p('M330 308h50v8h-50z', '#a8402f'),
+      l('M354 316q-4-40 2-70M354 290q-14-10-20-28M356 280q12-8 18-24', '#6b4a30', 3.4) + [[334, 258], [346, 244], [358, 238], [372, 250], [350, 262], [364, 266], [338, 274], [376, 268], [354, 226]].map((a, i) => c(a[0], a[1], 11, '#6b8f5a', 1.2)).join('') + [[332, 254], [344, 240], [358, 232], [372, 246], [350, 258], [366, 264], [338, 272], [354, 222], [378, 262]].map((a, i) => hoa(a[0], a[1], 9, i % 2 ? '#d0456f' : '#e07a98', '#fbf1dc')).join('') + p('M332 312h44l-6 32h-32z', '#4a7fa8'),
+      p('M354 214l18 34h-10l16 30h-12l18 34h-60l18-34h-12l16-30h-10z', '#5b7f5a') + l('M346 246l8 6 8-6M342 276l12 8 12-8', '#8fa98a', 2) + r(349, 312, 10, 8, '#8a5c38') + p('M334 318h40l-4 26h-32z', '#b98455') + l('M336 328h36', '#8a5c38', 2),
+      l('M346 300q-6-30-8-50M356 300q0-34 4-62M364 300q6-20 14-34', '#5b7f4a', 3) + p('M338 252q-16-8-12-20l7 5 5-9 5 9 7-5q4 14-12 20z', '#e98f9f') + p('M360 238q-14-8-10-18l6 4 4-8 4 8 6-4q4 12-10 18z', '#f3b9c2') + p('M364 270q14-10 28 0-14 8-28 0z', '#6b8f5a') + p('M326 288q12-8 24 0-12 8-24 0z', '#7d9a62') + p('M332 302h48q8 22-6 42h-36q-14-20-6-42z', '#8a5c38') + l('M330 314h52', '#5f3d24', 2.4),
+      c(354, 262, 32, '#5b7f4a') + c(336, 282, 18, '#6b8f5a') + c(374, 282, 17, '#4f6f42') + [[340, 246], [358, 240], [372, 254], [346, 264], [362, 268], [332, 276], [350, 284], [376, 276], [364, 288], [338, 292]].map(a => c(a[0], a[1], 5, '#f0932b', 1.3)).join('') + r(350, 292, 8, 20, '#8a5c38') + p('M330 310h48l-6 34h-36z', '#b3392c') + l('M334 322h40', '#e3b755', 3)],
+    [ // tranh
+      r(176, 138, 56, 54, '#8a5c38') + r(181, 143, 46, 44, '#f3e6c8') + n('M181 176h46v11h-46z', '#b9a888') + p('M188 174v-14q14-6 24 0l8 8v6z', '#3f7567', 1.6) + r(192, 162, 9, 7, '#dff0ee', 1.2) + c(194, 176, 4, '#3a3230', 1.2) + c(214, 176, 4, '#3a3230', 1.2) + c(219, 151, 4, '#e3b45a', 0),
+      r(182, 138, 44, 14, '#c8402f') + r(182, 150, 44, 42, '#fff') + t(204, 180, 23, '#c8402f', '28') + l('M190 186h28', '#b9a888', 2) + c(192, 138, 2.4, '#dfe4e4') + c(216, 138, 2.4, '#dfe4e4'),
+      r(174, 140, 60, 50, '#b98455') + r(179, 145, 50, 40, '#dfe6e4') + n('M179 172q14-12 26-4t24-6v23h-50z', '#8fa98a') + [188, 198, 216].map((x, i) => p(`M${x} ${154 + i * 2}l6 18h-12z`, '#5b7f5a', 1.4)).join('') + n('M181 168q20-6 46 0v4q-24-6-46 0z', '#ffffffaa'),
+      r(174, 140, 60, 50, '#7d4a2c') + r(179, 145, 50, 40, '#f4d68a') + n('M179 176h50v9h-50z', '#6f9ab0') + p('M186 176v-10h36v10h-6q-2-7-12-7t-12 7z', '#c4694a', 1.4) + p('M182 166q22-14 44 0z', '#8f3f28', 1.4) + c(218, 153, 4, '#c8402f', 0),
+      r(178, 138, 52, 54, '#b3392c') + r(183, 143, 42, 44, '#f6e8c4') + p('M192 172q-4-18 14-22 12 2 10 14-2 8-10 8 4 6 10 6-6 8-14 2-6 0-10-8z', '#e2703a', 1.6) + c(208, 157, 1.8, K, 0) + l('M198 160q4 4 2 10M194 166q4 2 4 8', '#fbf1dc', 1.6) + l('M186 182q5-4 10 0t10 0 10 0 8 0', '#4f7fa8', 2)],
+    [ // góc nhạc
+      r(186, 208, 48, 28, '#8a5c38') + l('M192 208v-6h36v6') + c(197, 224, 7, '#e9dcc0') + c(223, 224, 7, '#e9dcc0') + r(206, 216, 8, 12, '#33413b', 1.2) + n('M190 211h40v3h-40z', '#dcb768'),
+      r(194, 200, 32, 36, '#33333b') + c(210, 222, 10, '#c8402f') + c(210, 222, 4, '#33333b') + c(210, 207, 4, '#dfe4e4') + l('M200 200v-6h20v6') + c(200, 236, 3, '#dfe4e4') + c(220, 236, 3, '#dfe4e4'),
+      r(184, 222, 46, 14, '#a9754a') + `<ellipse cx="204" cy="221" rx="17" ry="4.500" fill="#2a2320" stroke="${K}" stroke-width="1.600"/><ellipse cx="204" cy="221" rx="5" ry="1.600" fill="#7f94c9"/>` + l('M222 222v-8l-8 6') + p('M222 216q-4-12 4-18 12-4 14 4-4 10-16 14z', '#dcb768'),
+      p('M190 208q20-6 40 0 6 14 0 28-20 6-40 0-6-14 0-28z', '#b3512f') + `<ellipse cx="210" cy="209" rx="20" ry="5" fill="#f4e6c4" stroke="${K}" stroke-width="2"/>` + m(5, i => c(192 + i * 9, 218 + Math.sin(i / 4 * 3.14) * 2, 1.8, '#e3b755', 0)) + l('M224 198l-10 9M196 198l8 9', '#8a5c38', 3),
+      p('M190 206h40l4 30h-48z', '#b3392c') + c(210, 222, 9, '#e3b755') + c(210, 222, 4, '#b3392c') + hoa(192, 206, 8, '#f0c13c', '#b3392c') + l('M196 200q4-6 8-2M218 200q4-6 8-2', '#e3b755', 2)],
+    [ // treo hiên
+      l('M322 100v14') + p('M308 138q2-24 14-24t14 24l4 5h-36z', '#dcb768') + c(322, 147, 3.6, '#9a5a22') + l('M322 150v8', '#c0573f', 3),
+      l('M322 100v8') + p('M304 150v-22q0-20 18-20t18 20v22z', '#fbf1dc55') + l('M310 118v32M316 110v40M322 108v42M328 110v40M334 118v32', '#8a5c38', 1.6) + r(302, 149, 40, 6, '#8a5c38') + p('M314 142q0-8 8-8t6 8q-4 4-8 3l-8 3z', '#f0c13c', 1.4),
+      l('M322 100v10') + p('M306 110h32v5h-32z', '#b98455') + m(5, i => l(`M${309 + i * 6.5} 115v5`, K, 1.2) + r(307 + i * 6.5, 120, 4.6, [20, 26, 32, 26, 20][i], '#d9bd7e', 1.4)),
+      l('M322 100v10') + p('M308 132q0-22 14-22t14 22z', '#f3efe2') + l('M310 126q4-5 8 0t8 0 8 0', '#4f7fa8', 2) + c(322, 134, 3, '#c4694a') + l('M322 137v8') + r(317, 145, 10, 15, '#c8402f', 1.4),
+      l('M322 100v56', '#8a5c38', 2) + m(6, i => r(311, 108 + i * 8, 10, 7, '#c0392b', 1.3) + r(323, 112 + i * 8, 10, 7, '#c0392b', 1.3) + l(`M311 ${111.5 + i * 8}h10M323 ${115.5 + i * 8}h10`, '#e3b755', 1.4))],
+    (() => { // thú cưng
+      const meo = (a, b, d) => l('M134 376q-14-6-8-20', a, 6) + p('M132 384q-2-26 24-26 24 0 24 26z', a) + b + p('M160 366q-4-16 2-24l7 6h8l7-6q6 10 0 24-4 8-12 8t-12-8z', a) + c(168, 360, 1.8, K, 0) + c(178, 360, 1.8, K, 0) + l('M171 366q2 2 4 0M160 364h-5M186 364h5', K, 1.4) + (d || '');
+      const cho = (a, b, d) => l('M134 370q-12-4-8-14', a, 5) + p('M134 386v-14q2-10 20-10h16v24h-8v-10h-18v10z', a) + (d || '') + p('M160 368q-6-14 0-24h22q6 12 0 24-10 6-22 0z', a) + p('M160 346q-8 0-8 14 6 4 9-4zM182 346q8 0 8 14-6 4-9-4z', b) + c(166, 354, 1.8, K, 0) + c(177, 354, 1.8, K, 0) + p('M167 361q5-3 9 0-4 5-9 0z', '#2a1b17', 1) + l('M171.500 365v2');
+      return [meo('#a9917a', l('M142 362l2 10M150 359l1 11M158 359v10', '#6d5a48', 3), l('M169 346v6M173 347v5M177 346v6', '#6d5a48', 2.4)), cho('#dd9f5b', '#a9683a'),
+        l('M140 376v12M152 378v10M164 376v12', '#4a3f3a', 4) + [[138, 366], [148, 358], [160, 358], [168, 368], [154, 370], [142, 374], [162, 374]].map(a => c(a[0], a[1], 9, '#fbf8f0', 1.4)).join('') + n('M136 362h32v14h-32z', '#fbf8f0') + p('M170 348q12-4 14 8-2 14-10 14t-9-12z', '#4a3f3a') + c(170, 348, 6, '#fbf8f0', 1.4) + c(177, 358, 1.8, '#fff', 0),
+        meo('#fbf4e6', n('M134 374q4-14 16-15l2 10q-8 2-8 14h-10z', '#d98a3d') + n('M162 360l14 0 2 14-12 4z', '#4a3a34'), n('M161 344l3-1 5 5-3 8-6 0z', '#d98a3d') + n('M178 348l5-5 3 12-7 1z', '#4a3a34') + c(168, 360, 1.8, K, 0) + c(178, 360, 1.8, K, 0)),
+        cho('#f1e2c8', '#c9a16a', p('M136 366q12-8 32-4v14h-32z', '#b3392c') + hoa(146, 370, 6, '#e3b755', '#fbe08a') + hoa(160, 370, 6, '#e3b755', '#fbe08a'))]; })(),
+    (() => { // điểm nhấn
+      const banh = (x, y, R) => c(x, y, R, '#3a302a', 2) + c(x, y, R * .55, '#e6dcc6', 1.4) + c(x, y, 2.4, '#3a302a', 0), nan = (x, y, R) => c(x, y, R, 'none', 3) + l(m(6, i => `M${x} ${y}L${(x + R * Math.cos(i * 1.047)).toFixed(1)} ${(y + R * Math.sin(i * 1.047)).toFixed(1)}`), '#8a7a68', 1.2);
+      return [banh(258, 406, 17) + banh(350, 406, 17) + p('M238 404q0-24 20-24t20 24l-7 1q-2-13-13-13t-13 13z', '#e8c66f') + p('M264 340q-4 32 16 68h22q-18-36-16-68z', '#e8c66f') + p('M274 340q-2 32 16 68h7q-18-36-14-68z', '#fbf1dc', 1.4) + p('M290 408h34v8h-32z', '#c99e42') + p('M314 366h48q14 4 14 28l-7 7q-6-11-19-11-17 0-19 24h-17q-8-24 0-48z', '#e8c66f') + p('M308 360q32-7 60 3l-1 7h-55z', '#5b3a2a') + p('M254 336q4-10 19-9 13 0 14 8l-2 11h-26z', '#e8c66f') + c(258, 337, 5.5, '#fff6d8') + l('M274 328l8-20', K, 2.4) + `<ellipse cx="285" cy="305" rx="8" ry="6" fill="#cfe0dc" stroke="${K}" stroke-width="2"/>` + p('M372 372h7v11h-6z', '#c0402f', 1.4),
+        banh(262, 412, 12) + banh(350, 412, 12) + r(240, 370, 134, 34, '#c8402f') + t(307, 394, 17, '#fff', 'BÁNH MÌ') + r(248, 336, 118, 34, '#dcebe6') + p('M256 368q-2-9 8-9h14q10 0 8 9zM290 368q-2-9 8-9h14q10 0 8 9zM324 368q-2-9 8-9h14q10 0 8 9z', '#dd9f4a', 1.6) + l('M262 362l4 4M270 361l4 4M296 362l4 4M304 361l4 4M330 362l4 4M338 361l4 4', '#a9622a', 1.6) + p('M238 324h138l6 13H232z', '#4a7fa8') + l('M252 342l8 8', '#fff', 2.4),
+        nan(262, 400, 22) + nan(348, 400, 22) + l('M262 400l22-34h42l22 34M284 366l20 34 22-34M304 400h44M326 366l-4-14h14M284 366l-4-16h-12', '#7f94c9', 4) + l('M262 400l22-34h42l22 34M304 400h44', '#5a6ea5', 1) + p('M326 350q-12-6-20 0l2 5h16z', '#5b3a2a') + p('M240 340h38l-5 24h-28z', '#c9965f') + l('M242 348h34M244 356h30', '#8a5c38', 1.6) + [[244, 336], [256, 328], [268, 332], [276, 338], [250, 326], [264, 322]].map((a, i) => c(a[0], a[1], 9, i % 2 ? '#a3b1dd' : '#7f94c9', 1.2) + hoa(a[0] - 1, a[1] - 1, 5, '#dfe5f5', '#7f94c9')).join('') + p('M338 366h32l-4 20h-24z', '#c9965f') + [[344, 362], [356, 357], [366, 362]].map(a => hoa(a[0], a[1], 9, '#e98f9f')).join(''),
+        n('M230 408q14-8 28 0t28 0 28 0 28 0 28 0 18 0v18H230z', '#6f9ab0') + p('M238 392q70 18 136-4-10 26-28 28h-76q-22 0-32-24z', '#8f4f2c') + l('M246 402q60 12 118-2', '#d9a05a', 2) + p('M286 392v-24q22-14 44 0v24q-22 6-44 0z', '#e2ab45') + l('M297 366v28M319 366v28', '#7d4a2c', 2) + p('M280 368q28-22 56 0z', '#8f3f28') + [[256, 386, '#c8402f'], [354, 382, '#4f7fa8'], [270, 384, '#e2ab45']].map(a => p(`M${a[0] - 7} ${a[1]}h14l-3-12h-8z`, a[2], 1.5) + n(`M${a[0] - 2} ${a[1] - 4}q2-6 4 0z`, '#fff0b8')).join('') + l('M234 420q10-5 20 0t20 0M320 422q10-5 20 0t20 0', '#cfe3ea', 2),
+        l('M310 402q-6-28 4-46 8-14 2-32M312 366q-20-8-34-26M314 356q20-6 36-24M311 380q18-2 38-14M312 384q-22 0-36-12M316 336q-12-8-14-14', '#6d4a30', 4) + [[278, 338], [268, 346], [290, 350], [302, 322], [316, 320], [328, 340], [350, 330], [342, 346], [356, 342], [348, 366], [334, 372], [276, 370], [290, 378], [262, 364], [326, 354], [304, 340], [362, 360], [284, 330], [338, 326]].map((a, i) => hoa(a[0], a[1], 10, i % 3 ? '#f0c13c' : '#f7d768', '#b3392c')).join('') + p('M280 398h62l-8 28h-46z', '#4f7fa8') + p('M276 392h70v8h-70z', '#f3efe2') + r(300, 382, 9, 14, '#b3392c', 1.4) + r(324, 380, 9, 14, '#b3392c', 1.4)]; })()
+  ];
+})();
+/* quán lúc chưa sắm gì */
+const GOC = { 1: `<path d="M108 18h174v38H108z" fill="#fbf4e4" stroke="#3b2a1c" stroke-width="2"/><text x="195" y="45" text-anchor="middle" font-family="Bungee" font-size="22" fill="#3b2a1c">TỰ DO</text>`, 2: '<path d="M118 246h154v82H118z" fill="#e6d8b8" stroke="#3b2a1c" stroke-width="2"/><path d="M110 236h170v11H110z" fill="#fbf4e4" stroke="#3b2a1c" stroke-width="2"/>', 3: '<path d="M20 100h350v200H20z" fill="#efe4cb" stroke="#3b2a1c" stroke-width="2"/>', 4: '<path d="M-80 300h550v134H-80z" fill="#d5c6a6" stroke="#3b2a1c" stroke-width="2"/>', 0: '<path d="M14 88h362v14H14z" fill="#9a8870" stroke="#3b2a1c" stroke-width="2"/>' };
+const LOP = [3, 4, 15, 11, 10, 2, 12, 16, 13, 14, 9, 7, 8, 18, 19, 6, 5, 17, 0, 1];
+const veTiem = (bay, vb = '0 0 390 430', kieu = 'slice') => `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid ${kieu}"><path d="M-4-4h398v440H-4z" fill="#f7ecd2"/><circle cx="330" cy="30" r="20" fill="#f8d796"/>${LOP.map(v => bay[v] >= 0 ? DO[v][bay[v]] : GOC[v] || '').join('')}</svg>`;
+/* ===== Sổ khách quen: phục vụ đúng 1, 3, 6 lần thì mở thêm một mẩu chuyện ===== */
+const MOCQ = [1, 3, 6], capQuen = i => MOCQ.filter(m => (P.quen[i] || 0) >= m).length;
+const CHUYEN = [
+  ['Ngày bán ba phiên live, giọng khàn mà đơn vẫn nổ.', 'Phiên đầu tiên của Kiên chỉ có 2 người xem, một người là mẹ.', 'Kiên xin quán chai nước lọc: “Hôm nay anh nghỉ live, ngồi uống cho đã.”'],
+  ['Chụp ly nước 40 tấm, đăng đúng 1 tấm.', 'Tóc bạch kim là nhuộm tại nhà, lần đầu ra màu cam.', 'Lyna bỏ điện thoại xuống bàn, uống hết ly mới nhớ là chưa chụp.'],
+  ['Nghe tiếng phin nhỏ giọt là ra được câu rap.', 'Anh từng rửa ly ở quán cà phê ba năm để mua cái mic đầu tiên.', 'Bài mới của MC Phin có câu chào của nhân viên quán ở đoạn mở đầu.'],
+  ['Không quen chờ, nhưng rất quen boa.', 'Cái nón rộng vành là quà của má, chị đội hai mươi năm rồi.', 'Madam đứng xếp hàng như mọi người: “Ở đây chị thấy nhẹ đầu.”'],
+  ['Hít vào bốn nhịp, thở ra, rồi mới gọi món.', 'Hồi trẻ thầy nóng tính tới mức đập bể ba cái ly trong một tuần.', 'Thầy tặng quán một chữ viết tay, treo cạnh máy tính tiền.'],
+  ['Nếm một ngụm là biết dư mấy ml.', 'Ông mất vị giác nửa năm vì bệnh, ly cà phê đầu tiên nếm lại được là cà phê muối.', 'Trong sổ chấm điểm của ông, quán mình là trang duy nhất có hình mặt cười.'],
+  ['Gọi ngắn gọn, trả tiền trước, không cười.', 'Sáu ly cho công ty là anh tự đi mua, không nhờ trợ lý.', 'Anh cười. Đúng một giây. Cả quán im phăng phắc.'],
+  ['Dì uống cà phê phin từ hồi ly còn ba đồng.', 'Cặp kính xanh dì mua ở chợ Bà Chiểu, năm đó đi coi hát với dượng.', 'Dì chỉ quán cách tráng phin nước sôi cho dậy mùi, đúng kiểu ngày xưa.'],
+  ['Món nào mắc nhất thì làm, khỏi hỏi giá.', 'Hồi nhỏ chú bán vé số trước một quán cà phê, chỉ dám đứng ngửi.', 'Chú gọi thêm mười ly, nhờ quán đưa cho mấy cô bán vé số ngoài đường.'],
+  ['Một ngày ăn bảy quán, chê khéo sáu quán.', 'Clip đầu tay của anh quay món mì gói, ba người xem.', 'Anh để quán năm sao, ghi vỏn vẹn: “Để dành, đừng đông quá.”'],
+  ['Vừa uống vừa chấm bài, bút đỏ dắt sau tai.', 'Cô nhớ tên học trò của cả mười hai khóa.', 'Cô viết lên giấy lót ly: “Mười điểm, có lời khen.”'],
+  ['Biết mọi con hẻm, kể cả hẻm không có tên.', 'Chiếc xe chú chạy đã nuôi hai đứa con vào đại học.', 'Trời mưa, chú chở nhân viên về, nhất định không lấy tiền.'],
+  ['Uống cà phê đen trước buổi tập, không bao giờ trễ.', 'Hồi cấp ba anh là đứa nhẹ ký nhất lớp.', 'Anh bê giúp quán hai bao đá một tay, tay kia vẫn cầm ly.'],
+  ['Tai nghe mèo sáng đèn theo nhạc, ngại nói chuyện.', 'Nuôi ba con mèo, tên Cốt, Sữa và Đá.', 'Danh sách nhạc mới của cô tên là “Quán quen buổi chiều”.'],
+  ['Trực đêm xong mới ghé, nói nhỏ nhẹ như sợ ai thức.', 'Cô từng ngủ gục ở bàn số hai, nhân viên để yên và vặn nhỏ nhạc.', 'Cô nhắn quán: ca hôm đó cả hai mẹ con đều khỏe.'],
+  ['Điều tra vụ ai uống nhầm ly của anh.', 'Vụ khó nhất đời anh: con mèo hẻm 54 biến mất. Nó đi đẻ.', 'Anh phá được án: người uống nhầm chính là anh.'],
+  ['Hát hội chợ ba tỉnh một đêm, tóc vẫn không xẹp.', 'Cái áo kim sa cô tự đính, mất hết một mùa mưa.', 'Cô hát tặng quán một bài, khách ngoài đường tấp vô đứng nghe.'],
+  ['Sửa một lỗi, ra hai lỗi, gọi thêm một ly.', 'Anh viết xong ứng dụng đầu tiên trên điện thoại nứt màn hình của chị.', 'Ba giờ sáng anh nhắn: “Hết lỗi rồi!” Bảy giờ anh tới, ngủ gục trên bàn.'],
+  ['Hạ cánh là ghé, vali còn dán thẻ bay.', 'Ngày nhỏ anh trèo cây dừa chỉ để nhìn máy bay gần hơn.', 'Anh mang về cho quán tấm bưu thiếp, mặt sau ghi: “Nhớ cà phê nhà.”'],
+  ['Bước vô là nhân viên tự nhiên đứng thẳng lưng.', 'Anh rớt mười một buổi tuyển, buổi thứ mười hai quên cả lời.', 'Anh nhảy đúng tám nhịp trước quầy rồi cúi chào như trên sân khấu.'],
+  ['Đi một nước cờ hết nửa ly cà phê.', 'Bạn cờ của ông dọn đi xa, ông vẫn bày sẵn hai bên quân.', 'Ông rủ nhân viên đánh ván cuối ca, và lần đầu tiên chịu xin đi lại.'],
+  ['Bếp nóng năm mươi độ, ông uống đá ba lần đầy.', 'Vết phỏng trên tay là từ nồi nước lèo của bà ngoại.', 'Ông nấu một nồi hủ tiếu mang qua, cả ca ăn no.'],
+  ['Một ngày chụp hình cưới ba nơi, chú rể là người mẫu.', 'Cô mặc áo cưới hơn hai trăm lần mà chưa lần nào là thật.', 'Tấm thiệp hồng để trên quầy. Lần này là thật.'],
+  ['Đang chờ lịch bay, chờ hơi lâu.', 'Anh tập đi trong bộ đồ này để khỏi bỡ ngỡ, mỗi ngày từ nhà ra quán.', 'Anh hẹn: lên tới nơi sẽ nhìn xuống tìm cái bảng hiệu quán mình.']
+];
+const themQuen = i => {
+  const n = P.quen[i] = Math.min(99, (P.quen[i] || 0) + 1), c = MOCQ.indexOf(n) + 1; if (!c) return '';
+  G.moiQuen = (G.moiQuen || []).concat([[i, c]]); AM.moc(); if (c === 3) G.kq.thuong += 50000;
+  return '. ' + KHACH.DS[i].ten + [' vô sổ khách quen', ' vừa kể chuyện mới', ` thành khách ruột, tặng quán ${tien(50000)}`][c - 1];
+};
+const theQuen = () => G.moiQuen ? `<div class="the"><h3>Sổ khách quen có thêm</h3>${G.moiQuen.map(([i, c]) => `<div class="dong" style="border:0;padding:6px 0"><span class="mq" style="background:${KHACH.DS[i].nen}">${KHACH.ve(i)}</span><div class="giua"><b>${KHACH.DS[i].ten}</b><small>${CHUYEN[i][c - 1]}</small></div></div>`).join('')}</div>` : '';
+const TIM = co => `<svg viewBox="0 0 24 24"><path d="M12 21C4 15 2 11 3 7.500 4.500 3 10 3 12 7c2-4 7.500-4 9 .5 1 3.500-1 7.500-9 13.500z" fill="${co ? '#b23a2a' : '#e8dcc0'}"/></svg>`;
+const xemQuen = i => {
+  const c = capQuen(i), n = P.quen[i] || 0, o = KHACH.DS[i], t = TINH[i], sau = MOCQ[c];
+  if (!c) return hop(`<h3>Khách lạ</h3><p>${t.ngay > P.ngay ? `Người này ghé quán từ ngày ${t.ngay}.` : 'Đã ghé quán, nhưng chưa quen. Pha đúng một lần là có tên trong sổ.'}</p>`, [['Đóng', null]]);
+  hop(`<div class="chdung" style="background:${o.nen}">${KHACH.ve(i)}</div><h3>${o.ten}</h3><p>“${t.noi}”${t.thich ? `<br>Hay gọi: ${t.thich.join(', ')}.` : ''}</p>${CHUYEN[i].map((x, k) => k < c ? `<p class="chuyen">${x}</p>` : `<p class="chuyen khoa2">Chuyện ${k + 1} chưa mở</p>`).join('')}<p><b>${sau ? `Pha đúng thêm ${sau - n} lần để nghe tiếp.` : 'Khách ruột: boa thêm 10% mỗi ly pha đúng.'}</b></p>`, [['Đóng', null]]);
+};
+/* ===== Tiệm ===== */
+/* Lời = tiền mặt + hàng còn trong kho - vốn ban đầu; không cho tiêu quá tiền mặt đang có */
+const tienLoi = () => Math.max(0, Math.floor(Math.min(P.tien, P.tien + D.nl.reduce((a, x) => a + (P.kho[x.ten] || 0) / x.qc * x.gia, 0) - D.von)));
+const coDo = (b, v) => P.do[b] >> v & 1, demBo = b => CHO.reduce((a, _, v) => a + coDo(b, v), 0), demDo = () => BO.reduce((a, _, b) => a + demBo(b), 0);
+const MUCBO = [[5, .02, 0, 'khách đợi lâu hơn 2%'], [10, .04, .02, 'đợi lâu hơn 4%, boa thêm 2%'], [20, .07, .05, 'đợi lâu hơn 7%, boa thêm 5%']];
+const thuongBo = () => BO.reduce((a, _, b) => { const m = MUCBO.filter(m => demBo(b) >= m[0]).pop(); return m ? { cho: a.cho + m[1], boa: a.boa + m[2] } : a; }, { cho: 0, boa: 0 });
+let boXem = 0;
+const MAUSAN = ['#c9d8c4', '#d8c6a6', '#b98455', '#c4694a', '#ead9ba'];
+const MAUQUAY = ['#cfe0d3', '#e4e8e6', '#ecd3ac', '#f3dca0', '#edc4b6'];
+const veNenQuan = () => {
+  const o = v => P.bay[v] >= 0 ? DO[v][P.bay[v]] : ''; $('nen').innerHTML = canhPho + (o(0) + o(6) + o(5) ? `<svg viewBox="0 58 390 300" preserveAspectRatio="xMidYMin slice">${o(6)}${o(5)}${o(0)}</svg>` : '');
+  $('quay').innerHTML = P.bay[2] >= 0 ? matQuay.replace('#fbf4e4', MAUQUAY[P.bay[2]]) : matQuay;
+};
+const veTiemMan = giu => {
+  const el = $('ndtiem'), cu = giu ? el.scrollTop : 0, loi = tienLoi(), b = boXem, n = demBo(b), m = MUCBO.find(m => n < m[0]);
+  const ds = CHO.map((c, v) => ({ v, ten: c[3][b], gia: giaDo(b, v), co: coDo(b, v) })).sort((x, y) => x.gia - y.gia || x.v - y.v), can = ds.find(x => !x.co && x.gia > loi), mua1 = ds.find(x => !x.co && x.gia <= loi);
+  $('canhtiem').innerHTML = veTiem(P.bay, '0 0 390 430', 'meet'); $('canhtiem').style.background = `linear-gradient(#f7ecd2 70%,${MAUSAN[P.bay[4]] || '#d5c6a6'} 70%)`; $('loitiem').textContent = tien(loi);
+  el.innerHTML = (THU ? '<div class="sk"><b>Chỉ có ở bản chơi thử</b>Bấm để có sẵn tiền lời mà sắm thử cho nhanh.<button class="nut" id="bthutien">Cho mượn 5 triệu tiền lời</button></div>' : '')
+    + `<div class="bo5">${BO.map((t, i) => `<button data-bo="${i}" class="${i === b ? 'co' : ''}">${t}<small>${demBo(i)}/20</small></button>`).join('')}</div>`
+    + `<p class="ghi">${m ? `Thêm <b>${m[0] - n} món</b> bộ này: ${m[3]}.` : `Đủ bộ: ${MUCBO[2][3]}.`}${mua1 || !can ? '' : ` Còn thiếu ${tien(can.gia - loi)} là mua được ${can.ten}.`}</p>`
+    + (n > 1 ? '<button class="nut phu" id="bbayhet" style="margin-bottom:14px">Bày hết món đã có của bộ này</button>' : '')
+    + `<div class="luoi">${ds.map(x => { const bay = P.bay[x.v] === b; return `<div class="mon2${bay ? ' bay' : ''}"><svg viewBox="${CHO[x.v][2]}">${DO[x.v][b]}</svg><b>${x.ten}</b><small>${CHO[x.v][0]}</small><button class="nho" data-do="${x.v}"${!x.co && x.gia > loi ? ' disabled' : ''}>${bay ? 'Đang bày' : x.co ? 'Bày ra' : tien(x.gia)}</button></div>`; }).join('')}</div>`;
+  el.scrollTop = cu;
+};
+const bamDo = v => {
+  const b = boXem, g = giaDo(b, v);
+  if (coDo(b, v)) { P.bay[v] = P.bay[v] === b ? -1 : b; AM.rot(); }
+  else { if (tienLoi() < g) return; const cu = MUCBO.filter(m => demBo(b) >= m[0]).length; P.tien -= g; P.do[b] |= 1 << v; P.bay[v] = b; AM.xong(); const m = MUCBO.filter(m => demBo(b) >= m[0]); if (m.length > cu) { AM.moc(); hop(`<h3>${m.length === 3 ? 'Đủ bộ' : demBo(b) + ' món'} ${BO[b]}</h3><p>Từ giờ ${m.pop()[3]}.</p>`, [['Tuyệt', null]]); } }
+  luuNen(); veTiemMan(true);
+};
 /* ===== Trạng thái ===== */
 let token = '', D = null, P = null, G = null, ngayChon = 1, choLuu = null;
 const NL = t => D.nl.find(x => x.ten === t);
@@ -481,7 +828,7 @@ const soLyNgay = n => soKhach(n) + (LYTHEM[n] || 0);
 const soKhach = n => 6 + n + (P.up.bien || 0);
 const sizeNgay = n => n === 1 ? ['M', 'L'] : ['S', 'M', 'L'];
 const giaVon = (tp, sl) => { const n = NL(tp); return n ? n.gia / n.qc * sl : 0; };
-const tdMoi = () => ({ v: 1, ngay: 1, tien: D.von, kho: {}, up: {}, sao: {} });
+const tdMoi = () => ({ v: 1, ngay: 1, tien: D.von, kho: {}, up: {}, sao: {}, quen: {}, do: [0, 0, 0, 0, 0], bay: Array(20).fill(-1) });
 const loiMay = e => {
   const m = String(e && e.message || e).replace(/^.*?Error: /, '');
   if (m.includes('HET_PHIEN')) { token = ''; $('loivao').textContent = 'Phiên đã hết. Đăng nhập lại nhé.'; man('vao'); return ''; }
@@ -500,11 +847,29 @@ const bangDan = () => {
   return `<div class="the"><h3>Khách dặn riêng</h3><p style="margin:0 0 8px">Lượng ${ds.length > 1 ? 'sữa đặc (hoặc đường) ' : ''}sau khi chỉnh, theo size S / M / L, tính bằng ml. Số 0 là không cho vào.</p><table><tr><th>Món</th><th>Ít ngọt</th><th>Nhiều ngọt</th></tr>${ds.map(x => `<tr><td>${esc(x.mon)}</td><td style="white-space:nowrap;padding-left:12px">${o(x, 'it')}</td><td style="white-space:nowrap;padding-left:12px">${o(x, 'nhieu')}</td></tr>`).join('')}</table><p style="margin:10px 0 0"><b>Đậm cà phê:</b> giữ nguyên định lượng, đổi Cốt bạc xỉu sang Cốt cà phê.</p></div>`;
 };
 /* ===== Các màn hình ngoài giờ bán ===== */
+let BX = null, tabXep = 'ca';
+const dongXep = (h, ten, phu, d, minh) => `<div class="hg2${h <= 3 ? ' t' : ''}${minh ? ' minh' : ''}"><span class="so"${minh && h <= 3 ? ' style="color:var(--nau)"' : ''}>${h}</span><span class="g"><b>${esc(ten)}${minh ? ', là bạn' : ''}</b><small>${phu}</small></span><span class="so d" style="width:auto">${d}</span></div>`;
+const veXep = () => {
+  const m = BX.minh, ds = BX.ca.slice(0, 10), nguoi = x => dongXep(x.hang, x.ten, `${esc(x.cn)}, đúng ${x.tl}%`, x.diem, m && x.ma === m.ma);
+  const loi = !m ? 'Bạn chưa có điểm tuần này. Chơi một lượt từ 5 ly trở lên là có tên.' : m.hang === 1 ? 'Bạn đang dẫn đầu tuần này, giữ hạng nhé.' : `Còn <b>${m.thieu} điểm</b> nữa là vượt ${esc(m.tren)}, lên hạng ${m.hang - 1}.`;
+  $('ndxep').innerHTML = (THU ? '<p>Tên và điểm của người khác ở đây là <b>số mẫu</b> để xem thử.</p>' : '') + `<div class="tab"><button data-xep="ca" class="${tabXep === 'ca' ? 'co' : ''}">Từng người</button><button data-xep="cn" class="${tabXep === 'cn' ? 'co' : ''}">Chi nhánh</button></div>`
+    + (tabXep === 'ca' ? `<p>${loi}</p><div class="ds2">${ds.map(nguoi).join('') || '<p>Tuần này chưa ai chơi. Bạn mở hàng đi.</p>'}${m && m.hang > 10 ? nguoi(m) : ''}</div>` : `<p>Điểm chi nhánh là trung bình 3 bạn cao nhất, chi nhánh nào cũng có cửa.</p><div class="ds2">${BX.cn.map(x => dongXep(x.hang, x.cn, `${x.nguoi} người chơi`, x.diem, m && x.cn === m.cn).replace(', là bạn', ', quán bạn')).join('') || '<p>Tuần này chưa chi nhánh nào có điểm.</p>'}</div>`)
+    + `<div class="the"><h3>Cách tính</h3><p style="margin:0">Mỗi lượt lấy phần trăm ly đúng ngay lần đầu, cộng 2 điểm mỗi ly đúng (tối đa 20 ly). Chỉ tính 5 lượt tốt nhất trong tuần, nên pha chuẩn lợi hơn chơi nhiều. Thứ Hai làm lại từ đầu.</p></div>`;
+};
 const VE = {
+  tiem() { veTiemMan(); },
+  quen() {
+    $('ndquen').innerHTML = `<p class="ghi">Pha đúng cho một người 1, 3, 6 lần thì mở thêm chuyện. Đủ 3 tim là khách ruột.</p>${THU ? '<button class="nut phu" id="bthuquen" style="margin-bottom:14px">Chơi thử: mở hết chuyện để đọc</button>' : ''}<div class="luoi3">${KHACH.DS.map((o, i) => { const c = capQuen(i); return `<button class="kq2${c ? '' : ' la'}" data-quen="${i}"><div class="h2" style="background:${c ? o.nen : '#efe4cb'}">${KHACH.ve(i)}</div><span>${c ? o.ten : TINH[i].ngay > P.ngay ? 'Từ ngày ' + TINH[i].ngay : 'Chưa quen'}</span><div class="tim">${[1, 2, 3].map(k => TIM(k <= c)).join('')}</div></button>`; }).join('')}</div>`;
+  },
+  xep() {
+    $('ndxep').innerHTML = '<p>Đang lấy bảng xếp hạng...</p>';
+    goi('bangXep', token).then(b => { BX = b; veXep(); }).catch(e => { const m = loiMay(e); $('ndxep').innerHTML = `<p>${esc(m || 'Chưa lấy được bảng xếp hạng, thử lại sau nhé.')}</p>`; });
+  },
   nha() {
     $('tenquan').textContent = 'Quán ' + D.chiNhanh;
     $('chao').textContent = THU ? 'Bản chơi thử, giá bán theo menu.' : 'Chào ' + P.ten + ', sẵn sàng mở quán chưa?';
-    $('tienquan').textContent = tien(P.tien);
+    $('tienquan').textContent = tien(P.tien); $('tienloi').textContent = tien(tienLoi());
+    $('btiem').innerHTML = veTiem(P.bay, '0 61 390 262') + `<span><b>Trang trí tiệm</b>${demDo()}/100 món</span>`; $('soquen').textContent = `${KHACH.DS.filter((_, i) => capQuen(i)).length}/24 người`;
     $('tongsao').textContent = Object.values(P.sao).reduce((a, b) => a + b, 0) + '/' + D.soNgay * 3 + (P.saovang ? ', sao vàng' : '');
     ngayChon = Math.min(P.ngay, D.soNgay);
     $('votan').innerHTML = P.ngay > D.soNgay ? `<div class="sk"><b>Chế độ Vô tận</b>Khách tới liên tục, càng lúc càng nhanh. Hỏng ly hoặc mất khách 3 lần là hết.${P.kyluc ? ` Kỷ lục: ${P.kyluc} điểm.` : ''}<button class="nut" id="bvotan">Chơi Vô tận</button></div>` : '';
@@ -512,7 +877,7 @@ const VE = {
     $('ngay').innerHTML = Array.from({ length: D.soNgay }, (_, i) => i + 1).map(n => `<button data-n="${n}" ${n > P.ngay ? 'disabled' : ''} class="${n === ngayChon ? 'nay' : ''}" aria-label="Ngày ${n}"><span class="so">${n}</span><span class="sao">${n < P.ngay || P.sao[n] ? sao3(P.sao[n] || 0) : n > P.ngay ? 'Khóa' : 'Hôm nay'}</span></button>`).join('');
     $('nangcap').innerHTML = NANG.map(u => {
       const c = P.up[u.k] || 0, g = u.gia[c];
-      return `<div class="dong"><div class="giua"><b>${u.ten}${c ? ', cấp ' + c : ''}</b><small>${u.mt}</small></div><button class="nho" data-up="${u.k}" ${!g || P.tien < g ? 'disabled' : ''}>${g ? tien(g) : 'Đã đủ'}</button></div>`;
+      return `<div class="dong"><div class="giua"><b>${u.ten}${c ? ', cấp ' + c : ''}</b><small>${u.mt}</small></div><button class="nho" data-up="${u.k}" ${!g || tienLoi() < g ? 'disabled' : ''}>${g ? tien(g) : 'Đã đủ'}</button></div>`;
     }).join('');
     $('bchuanbi').textContent = 'Mở quán ngày ' + ngayChon;
   },
@@ -576,7 +941,7 @@ const lyMoi = () => ({ lop: [], da: 0, cacao: false, goi: false, b: 0, xong: [],
 const batDau = (tap, vt) => {
   const n = tap ? tap.ngay : vt ? D.soNgay : ngayChon, so = tap ? 0 : vt ? 1e6 : soKhach(n);
   G = { tap, vt, n, sk: tap || vt ? 0 : n, dung: false, hang: [], conLai: so, khach: so, toi: 0, chon: null, ly: lyMoi(), id: 0, goiy: !!tap, mang: 3, cao: 0, truoc: '', tg: 0, lien: 0, th: 0, daTh: false, moc: 10, hetDa: 0, vet: 0, toi15: 0, du: null, traDu: 0,
-    kq: { ngay: vt ? 0 : n, diem: 0, phucVu: 0, dungNgay: 0, hong: 0, doanhThu: 0, nguyenLieu: 0, haoHut: 0, nhapGap: 0, boa: 0, thuong: 0, phat: 0, ly: 0, dove: 0, loi: [] }, chuoi: 0, chuyen: [] };
+    kq: { ngay: vt ? 0 : n, diem: 0, phucVu: 0, dungNgay: 0, hong: 0, doanhThu: 0, nguyenLieu: 0, haoHut: 0, nhapGap: 0, boa: 0, thuong: 0, phat: 0, ly: 0, dove: 0, chuoi: 0, loi: [] }, chuoi: 0, chuyen: [] };
   G.lich = tap ? [] : vt ? [lichVT()] : lichGiao(n, so);
   if (tap) themKhach();
   const ds = tap ? D.nl.filter(x => nlNgay(P.ngay).includes(x) || tap.buoc.flat().some(i => i.tp === x.ten)) : nlNgay(n);
@@ -584,7 +949,7 @@ const batDau = (tap, vt) => {
   $('nlieu').innerHTML = ds.map(x => `<button class="o" data-tp="${esc(x.ten)}">${hinhNL(x.ten)}<span>${esc(x.ten.replace('Syrup b', 'B').replace('Syrup h', 'H').replace('Kem buôn', 'Buôn'))}</span></button>`).join('');
   $('cong').innerHTML = CONGCU.map(t => `<button class="o" data-tp="${t}">${hinhNL(t)}<span>${t}</span></button>`).join('');
   $('sl').classList.remove('hien'); $('hang').innerHTML = ''; donTH(); $('cao').classList.remove('hien');
-  $('nen').innerHTML = canhPho; $('quay').innerHTML = matQuay;
+  veNenQuan();
   man('choi'); veHang(); veQuay();
   last = performance.now();
 };
@@ -605,7 +970,7 @@ const themKhach = () => {
   const db = G.sk === 4 && so === 4 ? 0 : G.sk === 5 && so === 4 ? 5 : G.sk === 7 && G.conLai === 1 ? 6 : -1;
   const ranh = TINH.map((_, i) => i).filter(i => (G.tap || TINH[i].ngay <= G.n) && !G.hang.some(x => x.sao === i) && !(G.sk === 5 && i === 5) && !(G.sk === 4 && i === 0) && !(G.sk === 7 && i === 6));
   const sao = db < 0 ? chon(ranh) : db, t = TINH[sao], don = Array.from({ length: db < 0 ? 1 : db === 6 ? 6 : 3 }, () => motLy(t, ds));
-  let cho = (D.kien - (G.n - 1) * 1.5 + (don[0].buoc.flat().length - 5) * 2) * (1 + .12 * (P.up.ghe || 0)) * t.cho;
+  let cho = (D.kien - (G.n - 1) * 1.5 + (don[0].buoc.flat().length - 5) * 2) * (1 + .12 * (P.up.ghe || 0) + thuongBo().cho) * t.cho;
   if (G.vt) cho *= Math.max(.5, 1 - G.kq.ly * .022);
   if (db === 0) cho = D.kien * 2.3; if (db === 5) cho = D.kien * 2.6; if (db === 6) cho = D.kien * 2.7;
   if (G.du && db < 0 && --G.traDu === 0) { const u = G.du; don[0] = { mon: u.mon, size: u.size, dan: u.dan, buoc: buocCua(u.mon, u.size, u.dan) }; }
@@ -640,7 +1005,7 @@ const veQuay = () => {
   $('tngay').textContent = G.tap ? 'Tập pha' : G.vt ? `Vô tận, còn ${G.mang} mạng` : `Ngày ${G.n}, còn ${G.conLai + G.hang.length} khách`;
   $('ttien').textContent = G.tap ? '' : G.vt ? G.kq.ly + ' ly' : tien(G.kq.doanhThu);
   $('ly').innerHTML = !k ? '' : G.ly.goi ? `<div class="xong">${hinhMon(k.mon)}</div>` : veLy(G.ly, k.size);
-  $('phieu').innerHTML = k && an(k) ? '<h3>Quên mất rồi?</h3><small>Bấm vào đây để hỏi lại khách.</small>' : k ? `<h3>${esc(k.mon.ten)}</h3><div class="size">Size ${k.size}${k.dan ? `, <em>${CHUDAN[k.dan]}</em>` : ''}</div>${k.don.length > 1 ? `<small><b>Ly ${k.i + 1}/${k.don.length}</b>${k.db === 6 ? ', còn <b id="dem"></b>' : ''}</small>` : ''}<small>${G.ly.goi ? 'Xong, mời khách' : chi() ? 'Tiếp theo: ' + canLam().map(i => esc(i.tp + ' ' + slChu(i, k.size))).join(', ') : G.ly.bat ? `Xong ${G.ly.b}/${k.buoc.length} bước` : '“' + TINH[k.sao].noi + '”'}</small>` : '<h3>Chờ khách</h3><small>Khách mới sắp tới.</small>';
+  $('phieu').innerHTML = theChuoi() + (k && an(k) ? '<h3>Quên mất rồi?</h3><small>Bấm vào đây để hỏi lại khách.</small>' : k ? `<h3>${esc(k.mon.ten)}</h3><div class="size">Size ${k.size}${k.dan ? `, <em>${CHUDAN[k.dan]}</em>` : ''}</div>${k.don.length > 1 ? `<small><b>Ly ${k.i + 1}/${k.don.length}</b>${k.db === 6 ? ', còn <b id="dem"></b>' : ''}</small>` : ''}<small>${G.ly.goi ? 'Xong, mời khách' : chi() ? 'Tiếp theo: ' + canLam().map(i => esc(i.tp + ' ' + slChu(i, k.size))).join(', ') : G.ly.bat ? `Xong ${G.ly.b}/${k.buoc.length} bước` : '“' + TINH[k.sao].noi + '”'}</small>` : '<h3>Chờ khách</h3><small>Khách mới sắp tới.</small>');
   const gy = chi() && k ? canLam().map(i => i.tp) : [];
   document.querySelectorAll('#ke .o').forEach(b => b.classList.toggle('goiy', gy.includes(b.dataset.tp)));
 };
@@ -698,6 +1063,7 @@ const cham = () => {
   G.lien = 0; $('sl').classList.remove('hien'); doLy(); return true;
 };
 const doLy = () => {
+  dut();
   const g = G, mau = (g.ly.lop[g.ly.lop.length - 1] || { mau: '#6d3b1c' }).mau;
   g.kq.dove++; g.kq.haoHut += g.ly.von; g.kq.diem = Math.max(0, g.kq.diem - 20); g.giao = true; AM.do();
   $('ly').classList.add('do'); $('vung').style.background = mau; $('vung').classList.add('hien'); bao('Nhanh tay quá, đổ ly rồi!', 'sai');
@@ -775,7 +1141,7 @@ const lamSai = (tp, sl, it) => {
   const k = G.chon, c = G.ly, z = k.size, tat = k.buoc.flat();
   const loai = it ? 'Sai định lượng' : tat.some(i => i.tp === tp) ? 'Sai thứ tự' : 'Sai nguyên liệu';
   const can = it ? slChu(it, z) : canLam().map(i => i.tp + (i.sl ? ' ' + slChu(i, z) : '')).join(' / ');
-  c.loi++; k.loi++; G.chuoi = 0; AM.sai();
+  c.loi++; k.loi++; dut(); AM.sai();
   if (!G.tap && TINH[k.sao].tru) k.con -= k.cho * TINH[k.sao].tru;
   $('ly').classList.remove('rung'); void $('ly').offsetWidth; $('ly').classList.add('rung');
   if (G.tap) return bao(loai + ', thử lại nhé', 'sai');
@@ -786,6 +1152,16 @@ const lamSai = (tp, sl, it) => {
   hop(`<h3>Ly hỏng: ${loai.toLowerCase()}</h3><p>Lần vừa rồi phải là <b>${esc(can)}</b>. Xem lại công thức size ${z}${k.dan ? ' ' + CHUDAN[k.dan].toLowerCase() : ''}, thời gian đang dừng.</p>${bangCT(k, [z])}`,
     [['Pha lại', () => { G.ly = lyMoi(); G.ly.lai = true; G.dung = false; veQuay(); }]]);
 };
+/* Chuỗi ly đúng ngay lần đầu: 3, 5, 10 ly liền thì tiền boa tăng dần; pha sai, đổ ly hoặc mất khách là về 0 */
+const MOCCH = [[3, .05], [5, .1], [10, .2]];
+const tiLeBoa = n => MOCCH.reduce((a, m) => n >= m[0] ? m[1] : a, 0);
+let hdut;
+const dut = () => { if (G.chuoi >= 3 && !G.tap) { const g = G; G.dutChuoi = G.chuoi; clearTimeout(hdut); hdut = setTimeout(() => { g.dutChuoi = 0; if (G === g) veQuay(); }, 2200); } G.chuoi = 0; };
+const theChuoi = () => {
+  if (G.tap) return ''; if (G.dutChuoi && !G.chuoi) return `<span class="ch dut">Đứt chuỗi ${G.dutChuoi} ly</span>`; if (G.chuoi < 2) return '';
+  const t = tiLeBoa(G.chuoi), s = MOCCH.find(m => m[0] > G.chuoi), nay = G.chuoiVe !== G.chuoi; G.chuoiVe = G.chuoi;
+  return `<span class="ch${t ? ' co' : ''}${nay ? ' nay2' : ''}"><b>Chuỗi ${G.chuoi}</b>${s && s[0] - G.chuoi <= 2 ? `${s[0] - G.chuoi} ly nữa boa +${s[1] * 100}%` : `boa +${t * 100}%`}</span>`;
+};
 const giaoLy = () => {
   const k = G.chon, c = G.ly, sach = !c.loi && !c.lai;
   AM.xong();
@@ -795,10 +1171,12 @@ const giaoLy = () => {
       [G.goiy ? 'Pha lại, tắt gợi ý' : 'Pha ly nữa', () => { G.goiy = false; G.dung = false; G.hang = []; G.chon = null; themKhach(); veHang(); veQuay(); }],
       ['Xong', () => man(G.ve)]]), 500);
   }
-  const heSo = G.cao > 0 ? 2 : 1, gia = k.mon.gia[k.size] * heSo, boa = TINH[k.sao].boa && sach ? Math.round(gia * TINH[k.sao].boa / 1000) * 1000 : 0;
+  const heSo = G.cao > 0 ? 2 : 1, gia = k.mon.gia[k.size] * heSo, cu = G.chuoi;
+  if (sach) { G.kq.dungNgay++; G.chuoi++; G.kq.chuoi = Math.max(G.kq.chuoi, G.chuoi); }
+  const them = sach ? tiLeBoa(G.chuoi) + thuongBo().boa + (capQuen(k.sao) > 2 ? .1 : 0) : 0, boaC = them ? Math.max(500, Math.round(gia * them / 500) * 500) : 0, boa = (TINH[k.sao].boa && sach ? Math.round(gia * TINH[k.sao].boa / 1000) * 1000 : 0) + boaC;
+  if (tiLeBoa(G.chuoi) > tiLeBoa(cu)) AM.moc();
   G.kq.ly++; k.tien += gia; k.von += c.von; G.kq.boa += boa;
-  if (sach) { G.kq.dungNgay++; G.chuoi++; }
-  G.kq.diem += 100 + Math.round(50 * Math.max(0, k.con / k.cho)) + Math.min(G.chuoi, 5) * 10 - c.loi * 20;
+  G.kq.diem += 100 + Math.round(50 * Math.max(0, k.con / k.cho)) + Math.min(G.chuoi, 10) * 10 - c.loi * 20;
   const g = G; G.giao = true;
   if (k.i < k.don.length - 1) {
     bao(`Xong ly ${k.i + 1}/${k.don.length}`, 'dung');
@@ -810,12 +1188,13 @@ const giaoLy = () => {
     return setTimeout(() => { if (G !== g) return; g.giao = false; boKhach(k); }, 1400);
   }
   G.kq.doanhThu += k.tien; G.kq.nguyenLieu += k.von;
+  const loiQuen = k.loi ? '' : themQuen(k.sao);
   if (G.che && k.db < 0) {
     G.che = false;
     return setTimeout(() => { if (G !== g) return; const dung = 'Xin lỗi, hỏi lại ý khách rồi pha ly mới miễn phí';
       hoiKhach(k.sao, 0, 'Sao ngọt quá vậy em?', [[dung, 1], ['Dạ công thức quán em là vậy', 0], ['Dạ đổi ly thì phải tính thêm tiền', 0]], x => {
         if (x[1]) { G.kq.haoHut += k.von; G.kq.thuong += 30000; G.kq.diem += 80; AM.xong(); bao('Khách vui lại, tặng quán ' + tien(30000), 'dung'); }
-        else { G.kq.doanhThu -= k.tien; G.chuoi = 0; AM.sai(); ghiLoiTH('Khách chê ly', x[0], dung); bao('Khách bực, đòi lại tiền rồi về', 'sai'); }
+        else { G.kq.doanhThu -= k.tien; dut(); AM.sai(); ghiLoiTH('Khách chê ly', x[0], dung); bao('Khách bực, đòi lại tiền rồi về', 'sai'); }
         g.giao = false; boKhach(k);
       }); }, 700);
   }
@@ -823,8 +1202,9 @@ const giaoLy = () => {
   if (k.db === 6) { G.kq.thuong += 200000; loiNhan = `Tổng Tài thưởng ${tien(200000)}`; }
   if (k.db === 0) { G.kq.thuong += 60000; loiNhan = `Kiên chốt đơn, thưởng ${tien(60000)}`; }
   if (k.db === 5) { if (!k.loi) { P.saovang = true; G.kq.thuong += 100000; loiNhan = 'Ba ly hoàn hảo, quán được gắn sao vàng!'; AM.het(); } else loiNhan = 'Ngài Vị Giác lắc đầu, hẹn lần sau'; }
+  loiNhan += loiQuen;
   bao(loiNhan, k.db === 5 && k.loi ? 'sai' : 'dung');
-  setTimeout(() => { if (G !== g) return; g.giao = false; boKhach(k); }, k.db >= 0 ? 1500 : 900);
+  setTimeout(() => { if (G !== g) return; g.giao = false; boKhach(k); }, k.db >= 0 || loiQuen ? 1700 : 900);
 };
 const boKhach = k => {
   G.hang = G.hang.filter(x => x !== k);
@@ -859,7 +1239,7 @@ const nhip = now => {
     if (r <= 0) {
       if (k === G.chon) { if (G.giao) continue; G.kq.haoHut += G.ly.von; }
       G.kq.haoHut += k.von;
-      G.chuoi = 0; AM.bo(); bao('Khách chờ lâu quá, bỏ đi rồi', 'sai'); if (matMang()) return; boKhach(k);
+      dut(); AM.bo(); bao('Khách chờ lâu quá, bỏ đi rồi', 'sai'); if (matMang()) return; boKhach(k);
     }
   }
   if (!G.conLai && !G.hang.length) { if (G.lich.length && !G.vt) diGiao(); else hetNgay(); }
@@ -869,9 +1249,21 @@ const hetVoTan = () => {
   q.khach = G.id; q.sao = 0; P.kyluc = Math.max(cu, q.diem);
   $('tdtong').textContent = q.diem > cu ? 'Kỷ lục mới' : 'Hết 3 mạng'; $('saotong').innerHTML = '';
   const d = (a, b, c) => `<tr class="${c || ''}"><td>${a}</td><td>${b}</td></tr>`;
-  $('ndtong').innerHTML = `<div class="the"><h3>Chế độ Vô tận</h3><table>${d('Điểm', q.diem, 'b')}${d('Kỷ lục', P.kyluc)}${d('Ly pha xong', q.ly)}${d('Ly đúng ngay lần đầu', q.dungNgay)}${q.dove ? d('Ly bị đổ', q.dove) : ''}</table></div>`;
+  ghiChuoi(q); const thieu = cu - q.diem, lai = Math.max(0, Math.round(q.doanhThu + q.boa + q.thuong - q.nguyenLieu - q.haoHut)); P.tien += lai;
+  $('ndtong').innerHTML = (thieu >= 0 ? the3(thieu <= cu * .15 ? 'sat' : '', thieu <= cu * .15 ? 'Suýt phá kỷ lục!' : 'Kỷ lục đang chờ', `Còn <b>${thieu + 1} điểm</b> nữa là vượt kỷ lục ${cu}.`, q.diem / cu * 100, 'Chơi lượt nữa') : the3('dat', 'Kỷ lục mới của bạn', cu ? `Hơn lần trước <b>${-thieu} điểm</b>.` : 'Lượt sau thử vượt con số này nhé.', 100, 'Chơi lượt nữa')) + theQuen() + `<div class="the"><h3>Chế độ Vô tận</h3><table>${d('Điểm', q.diem, 'b')}${d('Kỷ lục', P.kyluc)}${d('Tiền lời mang về quán', tien(lai))}${d('Ly pha xong', q.ly)}${d('Ly đúng ngay lần đầu', q.dungNgay)}${d('Chuỗi đúng dài nhất', q.chuoi + ' ly')}${q.dove ? d('Ly bị đổ', q.dove) : ''}</table></div>`;
   man('tong'); choLuu = q; luuNgay();
 };
+/* Còn thiếu bao nhiêu để lên sao, hoặc mục tiêu kế tiếp */
+const the3 = (loai, tieu, chu, tl, nut) => `<div class="the gan ${loai}"><h3>${tieu}</h3><p>${chu}</p><div class="tt"><i style="width:${Math.max(4, Math.min(100, tl))}%"></i></div>${nut ? `<button class="nut" id="bthulai" disabled>${nut}</button>` : ''}</div>`;
+const suyt = (q, n, len) => {
+  const lai = 'Chơi lại ngày ' + n;
+  if (q.sao < 2) { const can = Math.ceil(G.khach * (q.sao ? 85 : D.qua) / 100), th = can - q.phucVu; return the3(th <= 2 ? 'sat' : '', th <= 2 ? 'Suýt được rồi!' : 'Cố thêm chút nữa', `Thêm <b>${th} khách</b> nữa là ${q.sao ? 'lên 2 sao' : 'qua ngày'}.`, q.phucVu / can * 100, lai); }
+  if (q.sao === 2) { const can = Math.ceil(q.ly * .8), th = can - q.dungNgay; return the3(th <= 2 ? 'sat' : '', th <= 2 ? 'Suýt được 3 sao!' : 'Còn 1 sao nữa', `Thêm <b>${th} ly đúng ngay lần đầu</b> là đủ 3 sao.`, q.dungNgay / can * 100, lai); }
+  const moi = D.mon.filter(m => m.ngay === n + 1).map(m => m.ten);
+  if (len && moi.length) return the3('dat', 'Ngày mai có món mới', `Mở khóa <b>${esc(moi.join(', '))}</b>.`, 100);
+  const cu = q.chuoiCu; return q.chuoi > 1 && cu > q.chuoi ? the3('', 'Kỷ lục chuỗi còn đó', `Hôm nay đúng liền ${q.chuoi} ly, kỷ lục là <b>${cu} ly</b>.`, q.chuoi / cu * 100) : '';
+};
+const ghiChuoi = q => { q.chuoiCu = P.chuoi || 0; P.chuoi = Math.max(q.chuoiCu, q.chuoi); };
 const hetNgay = () => {
   const q = G.kq, n = G.n, tl = q.phucVu / G.khach * 100;
   G.dung = true; AM.het(); $('cao').classList.remove('hien'); if (G.du) { q.haoHut += G.du.von; G.du = null; } donTH();
@@ -886,9 +1278,10 @@ const hetNgay = () => {
   const d = (a, b, c) => `<tr class="${c || ''}"><td>${a}</td><td>${b}</td></tr>`;
   const dem = {}; q.loi.filter(e => e.mon !== 'Tình huống' && e.mon !== 'Giao hàng').forEach(e => dem[e.mon] = (dem[e.mon] || 0) + 1);
   const sai = Object.entries(dem).sort((a, b) => b[1] - a[1]).slice(0, 3);
-  $('ndtong').innerHTML = (q.sao ? '' : `<p style="margin-top:0">Cần phục vụ ít nhất ${D.qua}% khách. Xem lại sổ công thức rồi mở quán lại nhé.</p>`) +
+  ghiChuoi(q);
+  $('ndtong').innerHTML = suyt(q, n, len) + theQuen() + (q.sao ? '' : `<p style="margin-top:0">Cần phục vụ ít nhất ${D.qua}% khách. Xem lại sổ công thức rồi mở quán lại nhé.</p>`) +
     `<div class="the"><h3>Tiền trong ngày</h3><table>${d('Doanh thu', tien(q.doanhThu))}${q.boa ? d('Tiền boa', tien(q.boa)) : ''}${q.thuong ? d('Tiền thưởng', tien(q.thuong)) : ''}${d('Nguyên liệu', '-' + tien(q.nguyenLieu))}${d('Ly hỏng, ly bỏ dở', '-' + tien(q.haoHut))}${q.phat ? d('Tiền phạt', '-' + tien(q.phat)) : ''}${q.nhapGap ? d('Phụ phí nhập gấp', '-' + tien(q.nhapGap * .3 / 1.3)) : ''}${d('Lãi gộp', tien(q.doanhThu + q.boa + q.thuong - q.phat - q.nguyenLieu - q.haoHut - q.nhapGap * .3 / 1.3), 'b')}</table></div>
-    <div class="the"><h3>Tay nghề</h3><table>${d('Khách phục vụ', `${q.phucVu}/${G.khach}`)}${d('Ly đúng ngay lần đầu', q.dungNgay)}${d('Ly hỏng', q.hong)}${q.dove ? d('Ly bị đổ vì nhanh tay', q.dove) : ''}${d('Điểm', q.diem, 'b')}</table></div>` +
+    <div class="the"><h3>Tay nghề</h3><table>${d('Khách phục vụ', `${q.phucVu}/${G.khach}`)}${d('Chuỗi đúng dài nhất', q.chuoi + ' ly' + (q.chuoi > 2 && q.chuoi > q.chuoiCu ? ', kỷ lục' : ''))}${d('Ly đúng ngay lần đầu', q.dungNgay)}${d('Ly hỏng', q.hong)}${q.dove ? d('Ly bị đổ vì nhanh tay', q.dove) : ''}${d('Điểm', q.diem, 'b')}</table></div>` +
     G.chuyen.filter(c => !c.bo).map(c => `<div class="the"><h3>${c.kieu === 'ship' ? `Shipper lấy ${c.ly} ly` : `Tự giao ${c.ly} ly`}</h3><table>${c.nuoc === null ? '' : d('Nước còn trong ly', c.nuoc + '%')}${d('Đúng giờ', c.gio ? 'Có' : 'Trễ')}${d('Xử lý sai', c.loi + ' lần')}</table></div>`).join('') +
     (sai.length ? `<div class="the"><h3>Món cần ôn lại</h3><table>${sai.map(s => d(esc(s[0]), s[1] + ' lỗi')).join('')}</table></div>` : '');
   man('tong');
@@ -896,7 +1289,7 @@ const hetNgay = () => {
 };
 const luuNgay = () => {
   $('luu').textContent = 'Đang lưu kết quả...'; $('bxong').disabled = true;
-  goi('xongNgay', token, choLuu, P).then(() => { choLuu = null; $('luu').textContent = THU ? 'Đã lưu trên máy này.' : 'Đã lưu kết quả.'; $('bxong').disabled = false; $('bxong').textContent = 'Về quán'; })
+  goi('xongNgay', token, choLuu, P).then(() => { choLuu = null; const l = $('bthulai'); if (l) l.disabled = false; $('luu').textContent = THU ? 'Đã lưu trên máy này.' : 'Đã lưu kết quả.'; $('bxong').disabled = false; $('bxong').textContent = 'Về quán'; })
     .catch(e => { const m = String(e && e.message || e); $('luu').textContent = m.includes('HET_PHIEN') ? 'Phiên đã hết nên chưa lưu được ngày này.' : 'Chưa lưu được, kiểm tra mạng rồi thử lại.'; $('bxong').disabled = false; $('bxong').textContent = m.includes('HET_PHIEN') ? 'Đăng nhập lại' : 'Thử lưu lại'; if (m.includes('HET_PHIEN')) choLuu = 'het'; });
 };
 const luuNen = () => goi('luuTienDo', token, P).catch(e => { const m = loiMay(e); if (m) console.warn(m); });
@@ -1172,10 +1565,21 @@ document.addEventListener('click', e => {
   else if ('tieng' in d) { tieng = !tieng; giu.ghi('tdb_tieng', tieng ? '1' : '0'); veTieng(); if (tieng) AM.khach(); }
   else if (d.ve) man(d.ve);
   else if (d.n) { ngayChon = +d.n; man('chuanbi'); }
-  else if (d.up) { const u = NANG.find(x => x.k === d.up), c = P.up[d.up] || 0; if (P.tien >= u.gia[c]) { P.tien -= u.gia[c]; P.up[d.up] = c + 1; AM.xong(); VE.nha(); luuNen(); } }
+  else if (d.up) { const u = NANG.find(x => x.k === d.up), c = P.up[d.up] || 0; if (tienLoi() >= u.gia[c]) { P.tien -= u.gia[c]; P.up[d.up] = c + 1; AM.xong(); VE.nha(); luuNen(); } }
   else if (d.mua) { mua(D.nl[+d.mua]); AM.rot(); veKho(); }
   else if (d.tap) { const ve = $('so').classList.contains('hien') ? 'so' : 'chuanbi'; batDau(D.mon[+d.tap]); G.ve = ve; }
   else if (b.id === 'bvotan') batDau(null, true);
+  else if (b.id === 'bxep') man('xep');
+  else if (b.id === 'btiem') man('tiem');
+  else if (b.id === 'bquen') man('quen');
+  else if (d.bo) { boXem = +d.bo; veTiemMan(); }
+  else if (d.do) bamDo(+d.do);
+  else if (b.id === 'bbayhet') { CHO.forEach((_, v) => { if (coDo(boXem, v)) P.bay[v] = boXem; }); AM.xong(); luuNen(); veTiemMan(true); }
+  else if (b.id === 'bthutien') { P.tien += 5e6; luuNen(); veTiemMan(true); }
+  else if (b.id === 'bthuquen') { KHACH.DS.forEach((_, i) => P.quen[i] = 6); luuNen(); VE.quen(); }
+  else if (d.quen) xemQuen(+d.quen);
+  else if (d.xep) { tabXep = d.xep; veXep(); }
+  else if (b.id === 'bthulai') { if (choLuu) return; if (G.vt) batDau(null, true); else { ngayChon = G.n; man('chuanbi'); } }
   else if (d.k) { const k = G.hang.find(x => x.id == d.k); if (!k || k === G.chon || G.giao) return; if (G.ly.bat) return bao('Pha xong ly này đã nhé'); chonKhach(k); veHang(); veQuay(); }
   else if (d.tp) { if (G.giao || G.dung) return; if (d.tp === 'Đá' && G.hetDa > 0) return goiDa(); if (!cham()) bam(d.tp); }
   else if ('vet' in d) lauVet(b);
