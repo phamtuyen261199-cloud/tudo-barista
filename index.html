@@ -519,8 +519,8 @@ const bangCT = (m, cot) => `<table><tr><th>Bước</th>${cot.map(z => `<th>${z}<
 
 const bangDan = () => {
   const ds = (D.dan || []).filter(x => MON(x.mon) && MON(x.mon).ngay <= P.ngay); if (!ds.length) return '';
-  const o = (x, dan) => ['S', 'M', 'L'].map(z => { const i = MON(x.mon).buoc.flat().find(i => i.tp === x.tp), v = dan === 'it' ? -x.it[z] : x.nhieu[z]; return v ? i.sl[z] + v : '-'; }).join('/');
-  return `<div class="the"><h3>Khách dặn riêng</h3><p style="margin:0 0 8px">Lượng ${ds.length > 1 ? 'sữa đặc (hoặc đường) ' : ''}sau khi chỉnh, theo size S / M / L, tính bằng ml.</p><table><tr><th>Món</th><th>Ít ngọt</th><th>Nhiều ngọt</th></tr>${ds.map(x => `<tr><td>${esc(x.mon)}</td><td style="white-space:nowrap;padding-left:12px">${o(x, 'it')}</td><td style="white-space:nowrap;padding-left:12px">${o(x, 'nhieu')}</td></tr>`).join('')}</table><p style="margin:10px 0 0"><b>Đậm cà phê:</b> giữ nguyên định lượng, đổi Cốt bạc xỉu sang Cốt cà phê.</p></div>`;
+  const o = (x, dan) => ['S', 'M', 'L'].map(z => { const i = MON(x.mon).buoc.flat().find(i => i.tp === x.tp), v = dan === 'it' ? -x.it[z] : x.nhieu[z]; return v ? Math.max(0, i.sl[z] + v) : '-'; }).join('/');
+  return `<div class="the"><h3>Khách dặn riêng</h3><p style="margin:0 0 8px">Lượng ${ds.length > 1 ? 'sữa đặc (hoặc đường) ' : ''}sau khi chỉnh, theo size S / M / L, tính bằng ml. Số 0 là không cho vào.</p><table><tr><th>Món</th><th>Ít ngọt</th><th>Nhiều ngọt</th></tr>${ds.map(x => `<tr><td>${esc(x.mon)}</td><td style="white-space:nowrap;padding-left:12px">${o(x, 'it')}</td><td style="white-space:nowrap;padding-left:12px">${o(x, 'nhieu')}</td></tr>`).join('')}</table><p style="margin:10px 0 0"><b>Đậm cà phê:</b> giữ nguyên định lượng, đổi Cốt bạc xỉu sang Cốt cà phê.</p></div>`;
 };
 /* ===== Các màn hình ngoài giờ bán ===== */
 const VE = {
@@ -592,7 +592,7 @@ const buocCua = (mon, z, dan) => {
   if (!dan) return mon.buoc;
   const d = D.dan.find(x => x.mon === mon.ten);
   return mon.buoc.map(b => b.map(i => dan === 'dam' ? (i.tp === 'Cốt bạc xỉu' ? { ...i, tp: 'Cốt cà phê' } : i)
-    : i.tp === d.tp && i.sl ? { ...i, sl: { ...i.sl, [z]: i.sl[z] + (dan === 'it' ? -d.it[z] : d.nhieu[z]) } } : i));
+    : i.tp === d.tp && i.sl ? { ...i, sl: { ...i.sl, [z]: i.sl[z] + (dan === 'it' ? -d.it[z] : d.nhieu[z]) } } : i).filter(i => !(i.tp === d.tp && i.sl && i.sl[z] <= 0))).filter(b => b.length); // giảm hết thì bỏ hẳn nguyên liệu đó
 };
 const CONGCU = ['Đá', 'Đánh tan', 'Lắc đều', 'Rắc cacao', 'Đóng gói'];
 const lyMoi = () => ({ lop: [], da: 0, cacao: false, goi: false, b: 0, xong: [], loi: 0, von: 0, bat: false, xui: true });
@@ -677,7 +677,7 @@ const mucChon = tp => {
   ds.forEach(m => m.buoc.flat().forEach(i => { if (i.tp === tp && i.sl) ['S', 'M', 'L'].forEach(z => s.add(i.sl[z])); }));
   if (tp === 'Đá') [70, 80, 90, 100].forEach(x => s.add(x));
   const kh = G.chon, d = !G.tap && G.n > 1 && (D.dan || []).find(x => x.mon === kh.mon.ten && x.tp === tp);
-  if (d) { const goc = kh.mon.buoc.flat().find(i => i.tp === tp).sl[kh.size]; if (d.it[kh.size]) s.add(goc - d.it[kh.size]); s.add(goc + d.nhieu[kh.size]); }
+  if (d) { const goc = kh.mon.buoc.flat().find(i => i.tp === tp).sl[kh.size]; if (d.it[kh.size] && goc > d.it[kh.size]) s.add(goc - d.it[kh.size]); s.add(goc + d.nhieu[kh.size]); }
   if (kh) kh.buoc.flat().forEach(i => { if (i.tp === tp && i.sl) s.add(i.sl[kh.size]); });
   return [...s].sort((a, b) => a - b);
 };
