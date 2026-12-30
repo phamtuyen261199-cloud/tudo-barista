@@ -89,7 +89,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--xanh);outline-o
 </style>
 <section class="man" id="nha">
   <div class="bien">
-    <div style="display:flex;align-items:start;gap:10px"><h2 id="tenquan" style="flex:1"></h2><button class="tron" data-tieng aria-label="Bật tắt âm thanh"></button></div>
+    <div style="display:flex;align-items:start;gap:10px"><h2 id="tenquan" style="flex:1;font-size:min(20px,5vw);line-height:44px;white-space:nowrap"></h2><button class="tron" data-nhac aria-label="Bật tắt nhạc nền"></button><button class="tron" data-tieng aria-label="Bật tắt âm thanh"></button></div>
     <div id="chao"></div>
     <div class="tien"><div>Tiền quán<div class="so" id="tienquan"></div></div><div>Tiền lời<div class="so" id="tienloi"></div></div><div>Sao<div class="so" id="tongsao"></div></div></div>
   </div>
@@ -290,6 +290,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--xanh);outline-o
 #tong .sao{justify-content:center;margin-top:8px}#tong .sao svg{width:46px;height:46px}
 .gan{background:var(--kem)}.gan p{margin:0 0 10px!important}.gan.sat{background:var(--vang)}.gan .tt{height:14px;border:2.5px solid var(--nau);background:#fff}.gan .tt i{display:block;height:100%;background:var(--xanh)}.gan.sat .tt i{background:var(--loi)}
 .saocu{font-size:15px;font-weight:600;margin-top:6px}
+.nutnhac{width:100%;min-height:44px;margin:12px 0 0;background:var(--kem);border:2px solid var(--nau);font-weight:600;font-size:15px}
 .nhomtab{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.nhomtab button{min-height:44px;background:var(--kem);border:2px solid var(--nau);font-weight:700;font-size:15px}.nhomtab button.co{background:var(--vang)}
 .ke5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 4px}.ke5 div{text-align:center;font-size:12.5px;line-height:1.15;font-weight:600}.ke5 .a{height:74px;margin-bottom:4px}.ke5 .a img,.ke5 .a svg{width:100%!important;height:100%!important;object-fit:contain;display:block}
 #phu{position:absolute;inset:0;background:#3b1f12d9;display:none;z-index:20;padding:18px;align-items:center;justify-content:center}
@@ -360,9 +361,85 @@ const AM = {
   het() { [523, 659, 784, 1047].forEach((f, i) => not(f, i * .13, .35)); }
 };
 
+/* ===== Nhạc nền =====
+   Nhạc tự soạn, dựng ngay trong máy nên không cần file mp3. Mỗi bài: nhịp, hòa âm từng ô nhịp, giai điệu 8 nốt móc đơn một ô (0 là nghỉ) */
+let nhac = giu.lay('tdb_nhac') !== '0';
+const NHAC = (() => {
+  const HOA = { F: [53, 57, 60, 64], Em: [52, 55, 59, 62], Dm: [50, 53, 57, 60], C: [48, 52, 55, 59], Am: [57, 60, 64, 67], G: [55, 59, 62, 65], E7: [52, 56, 59, 62], CC: [48, 55, 60, 64], GG: [55, 59, 62, 67], FF: [53, 57, 60, 65] };
+  const A = ['F', 'Em', 'Dm', 'C', 'Am', 'Dm', 'G', 'C'], X = [0, 0, 0, 0, 0, 0, 0, 0];
+  const M1 = [[76, 0, 72, 0, 74, 0, 72, 69], [67, 0, 0, 69, 71, 0, 0, 0], [69, 0, 72, 0, 74, 0, 69, 0], [67, 0, 0, 0, 64, 0, 67, 0], [69, 72, 0, 76, 0, 74, 72, 0], [74, 0, 72, 69, 0, 0, 65, 0], [67, 0, 71, 0, 74, 0, 71, 0], [72, 0, 0, 0, 0, 0, 0, 0]];
+  const M2 = [[0, 0, 81, 0, 79, 0, 76, 0], [0, 0, 79, 0, 76, 0, 74, 0], [0, 0, 77, 0, 74, 0, 72, 0], [71, 0, 72, 0, 67, 0, 0, 0], [0, 0, 76, 0, 79, 0, 81, 0], [0, 77, 0, 74, 0, 72, 0, 69], [71, 0, 74, 0, 77, 0, 74, 0], [76, 0, 72, 0, 0, 0, 0, 0]];
+  const M3 = [[72, 76, 79, 76, 72, 0, 76, 0], [74, 79, 83, 79, 74, 0, 79, 0], [76, 81, 84, 81, 76, 0, 81, 0], [77, 81, 84, 81, 79, 77, 76, 74], [72, 76, 79, 84, 0, 83, 79, 0], [74, 0, 79, 0, 83, 81, 79, 74], [77, 0, 81, 0, 79, 0, 74, 0], [72, 0, 79, 0, 72, 0, 0, 0]];
+  const M4 = [[69, 0, 69, 72, 76, 0, 72, 0], [69, 0, 69, 72, 77, 0, 72, 0], [71, 0, 74, 0, 77, 0, 74, 0], [76, 74, 72, 71, 68, 0, 71, 0]];
+  const BAI = {
+    quan: { nhip: 74, hoa: A, dieu: [M1, M2, null], v: 1, lac: .16, trong: 1 },
+    ban: { nhip: 98, hoa: A, dieu: [M1, null, M2, M1], v: .95, lac: .12, trong: 2 },
+    gap: { nhip: 138, hoa: ['Am', 'FF', 'G', 'E7'], dieu: [M4, null], v: .95, lac: 0, trong: 3 },
+    giao: { nhip: 126, hoa: ['CC', 'GG', 'Am', 'FF', 'CC', 'GG', 'FF', 'CC'], dieu: [M3, null], v: .9, lac: 0, trong: 3 }
+  };
+  let tong = null, loc, on, ten = '', buoc = 0, luc = 0, hen = 0, mung = 0;
+  const hz = n => 440 * Math.pow(2, (n - 69) / 12);
+  const mo = () => {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (tong) return;
+    tong = ac.createGain(); tong.gain.value = 0; loc = ac.createBiquadFilter(); loc.type = 'lowpass'; loc.frequency.value = 2600; loc.connect(tong); tong.connect(ac.destination);
+    on = ac.createBuffer(1, ac.sampleRate * .3, ac.sampleRate); const d = on.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  };
+  const dan = (n, t, d, v, kieu = 'triangle', vao = .008) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = kieu; o.frequency.value = hz(n); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + vao); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g).connect(loc); o.start(t); o.stop(t + d + .02); };
+  const trong = t => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(45, t + .12); g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + .2); o.connect(g).connect(loc); o.start(t); o.stop(t + .22); };
+  const xao = (t, d, v, f) => { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = on; b.type = 'bandpass'; b.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(b).connect(g).connect(tong); s.start(t); s.stop(t + d + .01); };
+  /* Đang ở đâu thì phát bài đó */
+  const chon = () => {
+    const m = document.querySelector('.man.hien'), id = m ? m.id : '';
+    if (id === 'giao') return 'giao';
+    if (id === 'choi' && G) return !G.tap && (G.cao > 0 || G.hang.some(h => h.db === 6)) ? 'gap' : G.tap ? 'quan' : 'ban';
+    return 'quan';
+  };
+  const mocDon = (b, k, t, dai) => { // k: móc đơn thứ mấy tính từ đầu bài
+    const o = Math.floor(k / 8), i = k % 8, h = HOA[b.hoa[o % b.hoa.length]], md = b.dieu[Math.floor(o / b.hoa.length) % b.dieu.length], n = md ? md[o % md.length][i] : X[i], goc = h[0] - 12 - (h[0] > 54 ? 12 : 0);
+    if (b.trong < 3) { if (i === 0) h.forEach((x, j) => dan(x, t + j * .018, dai * 6.5, .07, 'triangle', .02)); if (i === 5) h.slice(1).forEach(x => dan(x, t, dai * 2.2, .04)); }
+    else if (i % 2) h.slice(1).forEach(x => dan(x, t, dai * .9, .05));
+    if (i === 0 || i === (b.trong < 3 ? 3 : 4) || b.trong === 3 && (i === 2 || i === 6)) dan(b.trong === 3 && i % 4 === 2 ? goc + 7 : goc, t, dai * (b.trong < 3 ? 2.6 : 1.5), .26, 'sine');
+    if (n) { dan(n, t, dai * 2.4, .085, b.trong === 3 ? 'triangle' : 'sine'); dan(n + 12, t, dai * .9, .018, 'sine'); }
+    if (i === 0 || i === 4 && b.trong === 3 || i === 5 && b.trong === 2) trong(t);
+    if (i === 2 || i === 6) xao(t, .1, b.trong === 1 ? .045 : .08, 1900);
+    if (b.trong > 1 || i % 2 === 0) xao(t, .035, i % 2 ? .02 : .032, 8000);
+  };
+  const to = () => { const phu = $('phu').classList.contains('hien'); return ten ? BAI[ten].v * (phu ? .35 : .85) : 0; };
+  const chay = () => {
+    const nen = tieng && nhac && !document.hidden;
+    if (!nen) { if (tong && ten) { tong.gain.cancelScheduledValues(ac.currentTime); tong.gain.setTargetAtTime(0, ac.currentTime, .05); ten = ''; } return; }
+    if (!ac || ac.state !== 'running') return; // máy chỉ cho phát sau khi người chơi chạm màn hình
+    mo(); const gio = ac.currentTime; if (gio < mung) return;
+    const c = chon();
+    if (!ten || luc < gio - .3) { ten = c; buoc = 0; luc = gio + .08; }
+    while (luc < gio + .28) {
+      if (c !== ten && buoc % (c === 'gap' ? 2 : 4) === 0) { ten = c; buoc = 0; }
+      const b = BAI[ten], dai = 30 / b.nhip; mocDon(b, buoc, luc + (buoc % 2 ? dai * b.lac : 0), dai); buoc++; luc += dai;
+    }
+    tong.gain.setTargetAtTime(to(), gio, .25);
+  };
+  return {
+    mo() { if (!tieng || !nhac) return; try { mo(); if (ac.state !== 'running') ac.resume().catch(() => {}); } catch (e) {} },
+    batDau() { if (!hen) hen = setInterval(() => { try { chay(); } catch (e) {} }, 70); },
+    /* Qua ngày: dừng bài đang phát, chơi một đoạn mừng rồi trở về nhạc quán */
+    mung() {
+      if (!tieng || !nhac || !ac || !tong || ac.state !== 'running') return AM.het();
+      const t = ac.currentTime + .3, d = .16; ten = ''; mung = t + 2.6; tong.gain.setTargetAtTime(.75, ac.currentTime, .05);
+      [[60, 64, 67], 0, [60, 64, 67], [60, 65, 69], 0, [62, 67, 71], 0, 0, [64, 67, 72, 76]].forEach((h, i) => h && h.forEach(n => dan(n, t + i * d, i === 8 ? 1.3 : .3, .1)));
+      [72, 74, 76, 79, 0, 83, 81, 79, 84].forEach((n, i) => n && dan(n, t + i * d, i === 8 ? 1.3 : .28, .12)); [0, 3, 5, 8].forEach(i => { trong(t + i * d); dan(i === 8 ? 36 : 43, t + i * d, .4, .26, 'sine'); }); xao(t + 8 * d, .28, .1, 6000);
+    },
+    xem: () => ({ ten, buoc, to: tong ? tong.gain.value : 0, tt: ac && ac.state }), BAI, chay, dat: (a, t, l) => { ac = a; tong = null; mo(); tong.gain.value = .5; ten = t; const b = BAI[t], dai = 30 / b.nhip; for (let k = 0, g = .05; g < l; k++, g += dai) mocDon(b, k, g + (k % 2 ? dai * b.lac : 0), dai); }
+  };
+})();
+['pointerdown', 'touchend', 'click', 'keydown'].forEach(x => document.addEventListener(x, () => NHAC.mo(), { capture: true, passive: true }));
+document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) { NHAC.chay(); ac.suspend().catch(() => {}); } else if (tieng) ac.resume().catch(() => {}); });
+NHAC.batDau();
+
 /* ===== Hình vẽ ===== */
 const ico = p => `<svg viewBox="0 0 24 24" fill="none" stroke="#3b1f12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const I = { ve: ico('<path d="M15 5l-7 7 7 7"/>'), dung: ico('<path d="M8 5v14M16 5v14"/>'),
+  nhac: ico('<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>'), knhac: ico('<path d="M9 18V6l10-2v12M3 3l18 18"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>'),
   to: ico('<path d="M4 10v4h4l5 4V6L8 10zM17 9q2 3 0 6"/>'), tat: ico('<path d="M4 10v4h4l5 4V6L8 10zM17 9l4 6M21 9l-4 6"/>') };
 const SAO = co => `<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.1.8-5.3 4.8 1.5 7L12 17.6 5.700 21.200l1.500-7L1.900 9.400l7.100-.8z" fill="${co ? '#9a5a22' : '#e3d2b0'}"/></svg>`;
 const sao3 = n => [1, 2, 3].map(i => SAO(i <= n)).join('');
@@ -923,7 +1000,8 @@ const hop = (html, nut, deu) => {
   $('hop').querySelectorAll('.nut').forEach((b, i) => b.onclick = () => { $('phu').classList.remove('hien'); nut[i][1] && nut[i][1](); });
   $('hop').querySelector('.nut').focus({ preventScroll: true });
 };
-const veTieng = () => document.querySelectorAll('[data-tieng]').forEach(b => b.innerHTML = tieng ? I.to : I.tat);
+const chuNhac = () => tieng && nhac ? 'Nhạc nền: đang bật' : 'Nhạc nền: đang tắt';
+const veTieng = () => { document.querySelectorAll('[data-tieng]').forEach(b => b.innerHTML = tieng ? I.to : I.tat); document.querySelectorAll('[data-nhac]').forEach(b => b.innerHTML = b.classList.contains('tron') ? (tieng && nhac ? I.nhac : I.knhac) : chuNhac()); };
 const monNgay = n => D.mon.filter(m => m.ngay <= n);
 const nlNgay = n => nlCua(monCa(n));
 const soLyNgay = n => soKhach(n) + (LYTHEM[n] || 0);
@@ -1389,7 +1467,7 @@ const nhip = now => {
   if (!G.conLai && !G.hang.length) { if (G.lich.length && !G.vt) diGiao(); else hetNgay(); }
 };
 const hetVoTan = () => {
-  const q = G.kq, cu = P.kyluc || 0; G.dung = true; AM.het(); $('cao').classList.remove('hien'); G.du = null; donTH();
+  const q = G.kq, cu = P.kyluc || 0; G.dung = true; if (q.diem > cu) NHAC.mung(); else AM.het(); $('cao').classList.remove('hien'); G.du = null; donTH();
   q.khach = G.id; q.sao = 0; P.kyluc = Math.max(cu, q.diem);
   $('tdtong').textContent = q.diem > cu ? 'Kỷ lục mới' : 'Hết 3 mạng'; $('saotong').innerHTML = '';
   const d = (a, b, c) => `<tr class="${c || ''}"><td>${a}</td><td>${b}</td></tr>`;
@@ -1411,7 +1489,7 @@ const ghiChuoi = q => { q.chuoiCu = P.chuoi || 0; P.chuoi = Math.max(q.chuoiCu, 
 const MUC2 = 75; // từ 75% khách là 2 sao, thêm 80% ly đúng ngay lần đầu là 3 sao
 const hetNgay = () => {
   const q = G.kq, n = G.n, tl = q.phucVu / G.khach * 100;
-  G.dung = true; AM.het(); $('cao').classList.remove('hien'); if (G.du) { q.haoHut += G.du.von; G.du = null; } donTH();
+  G.dung = true; if (tl >= D.qua) NHAC.mung(); else AM.bo(); $('cao').classList.remove('hien'); if (G.du) { q.haoHut += G.du.von; G.du = null; } donTH();
   q.khach = G.khach;
   q.sao = tl < D.qua ? 0 : tl < MUC2 ? 1 : q.dungNgay / q.ly < .8 ? 2 : 3;
   P.tien += q.doanhThu + q.boa + q.thuong - q.phat - (q.vonGiao || 0);
@@ -1687,7 +1765,7 @@ const bamGiao = (b, d) => {
   else if (d.dua) duaTui(+d.dua);
   else if (d.cua) goCua(+d.cua);
   else if (b.id === 'bboc') { H.boc = true; b.classList.remove('hien'); AM.xong(); gbao('Bọc kịp rồi, chạy chậm thôi', 'dung'); }
-  else if (b.id === 'bgdung') { const h = H; h.dung = true; hop('<h3>Tạm dừng</h3><p>Bỏ chuyến này thì không có tiền hàng và tiền boa.</p>', [['Chạy tiếp', () => { h.dung = false; }], ['Bỏ chuyến', () => { H = null; h.xongHet({ bo: true, dsLoi: [] }); }]]); }
+  else if (b.id === 'bgdung') { const h = H; h.dung = true; hop(`<h3>Tạm dừng</h3><p>Bỏ chuyến này thì không có tiền hàng và tiền boa.</p><button class="nutnhac" data-nhac>${chuNhac()}</button>`, [['Chạy tiếp', () => { h.dung = false; }], ['Bỏ chuyến', () => { H = null; h.xongHet({ bo: true, dsLoi: [] }); }]]); }
 };
 document.addEventListener('keydown', e => { if (!H || H.buoc !== 'chay' || H.dung) return; if (e.key === 'ArrowLeft') doi(-1); else if (e.key === 'ArrowRight') doi(1); else if (e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); H.thang = true; } });
 document.addEventListener('keyup', e => { if (H && (e.key === ' ' || e.key === 'ArrowDown')) H.thang = false; });
@@ -1706,7 +1784,8 @@ const quayLai = {};
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
-  if (b.closest('#giao')) bamGiao(b, d);
+  if ('nhac' in d) { nhac = !(tieng && nhac); if (nhac) tieng = true; giu.ghi('tdb_nhac', nhac ? '1' : '0'); giu.ghi('tdb_tieng', tieng ? '1' : '0'); NHAC.mo(); veTieng(); }
+  else if (b.closest('#giao')) bamGiao(b, d);
   else if (b.id === 'bcagiao') caGiao();
   else if ('tieng' in d) { tieng = !tieng; giu.ghi('tdb_tieng', tieng ? '1' : '0'); veTieng(); if (tieng) AM.khach(); }
   else if (d.ve) man(d.ve);
@@ -1748,7 +1827,7 @@ $('bmoquan').onclick = () => {
 $('bdung').onclick = () => {
   if (!G || G.dung || G.giao) return;
   G.dung = true;
-  hop(`<h3>Tạm dừng</h3><p>${G.tap ? 'Đang tập pha.' : G.vt ? 'Kết thúc bây giờ thì điểm vẫn được lưu.' : 'Nếu nghỉ bây giờ, ngày này không được tính và nguyên liệu đã dùng sẽ mất.'}</p>`,
+  hop(`<h3>Tạm dừng</h3><p>${G.tap ? 'Đang tập pha.' : G.vt ? 'Kết thúc bây giờ thì điểm vẫn được lưu.' : 'Nếu nghỉ bây giờ, ngày này không được tính và nguyên liệu đã dùng sẽ mất.'}</p><button class="nutnhac" data-nhac>${chuNhac()}</button>`,
     [['Chơi tiếp', () => { G.dung = false; }], [G.tap ? 'Thôi tập' : G.vt ? 'Kết thúc lượt' : 'Nghỉ ngày này', () => { if (G.vt) return hetVoTan(); const t = G.tap, ve = G.ve; G = null; if (!t) luuNen(); man(t ? ve : 'nha'); }]]);
 };
 $('bxong').onclick = () => { if (choLuu === 'het') { choLuu = null; man('vao'); } else if (choLuu) luuNgay(); else man('nha'); };
