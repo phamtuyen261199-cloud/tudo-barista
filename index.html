@@ -1654,7 +1654,7 @@ const HINHG = (() => {
     ship: i => { const c = [['#33475b', '#22303e', '#e8c39e'], ['#7a3b46', '#582a33', '#cf9f7c'], ['#6d6a3f', '#4c4a2a', '#dcb08c']][i]; return s('40 20 120 170', p('M44 190q0-42 32-48h48q32 6 32 48z', c[0], v) + p('M96 146h8v44h-8z', '#fffaf0', v) + p('M66 146l-8 44M134 146l8 44', 'none', 'stroke="#dcb768" stroke-width="7"') + p('M86 124h28v22q-14 10-28 0z', c[2], v) + p('M68 78h64v28q-4 30-32 30t-32-30z', c[2], v) + p('M68 106q32-10 64 0-2 30-32 30t-32-30z', '#cfe0e0', v) + l('M78 116q22 6 44 0', 2) + `<circle cx="86" cy="95" r="4.500" fill="${K}"/><circle cx="114" cy="95" r="4.500" fill="${K}"/>` + l('M78 86q8-5 16-1M122 86q-8-5-16-1', 3.5) + p('M60 82q-2-52 40-52t40 52l-6 2q-34-14-68 0z', c[1], v) + p('M74 44q12-9 28-8-16 4-24 16z', '#fff', 'opacity=".5"') + p('M58 78q42-18 84 0l-2 9q-40-16-80 0z', '#dcb768', v)); }
   };
 })();
-const gbao = (t, loai = '') => { const b = $('gbao'); b.textContent = t; b.className = 'hien ' + loai; clearTimeout(gbaoT); gbaoT = setTimeout(() => b.className = '', 2300); };
+const gbao = (t, loai = '') => { const b = $('gbao'), dc = $('duong'), xe = H && H.buoc === 'chay' && dc; b.textContent = t; b.className = 'hien ' + loai + (xe ? ' nho2' : ''); b.style.top = xe ? dc.offsetTop + $('gthan').offsetTop + 32 + 'px' : ''; clearTimeout(gbaoT); gbaoT = setTimeout(() => b.className = b.className.replace('hien', ''), xe ? 1700 : 2300); };
 const gloi = (ten, chonGi, dung) => { H.loi++; H.dsLoi.push({ mon: 'Giao hàng', size: '', tp: ten, loai: 'Xử lý chưa đúng', chon: chonGi, dung }); };
 const so2 = () => 11 + Math.floor(Math.random() * 78);
 const gan = x => { // hai số dễ nhìn nhầm với x
@@ -1952,7 +1952,7 @@ const PHO = (() => {
   const veRam = (h, dt) => {
     giot = giot.filter(k => (k.t -= dt) > 0); giot.forEach(k => { k.x += k.vx * dt; k.y += k.vy * dt; k.vy += 620 * dt; x.fillStyle = k.c; x.beginPath(); x.arc(k.x, k.y, k.r, 0, 7); x.fill(); });
     if (!h.ram) return; h.ram.t -= dt; if (h.ram.t <= 0) { h.ram = null; return; }
-    const s = h.xeS, n = 11, to = Math.min(1, (h.ram.d - h.ram.t) * 9), px = Math.max(74, Math.min(W - 74, h.xeX)), py = h.xeY - 4.1 * s; x.save(); x.translate(px, py); x.rotate(-.09); x.scale(to, to); x.beginPath(); for (let i = 0; i < n * 2; i++) { const r = i % 2 ? 47 : 70, a = i * Math.PI / n; x.lineTo(Math.cos(a) * r * 1.12, Math.sin(a) * r * .62); } x.closePath(); x.fillStyle = '#ffd65a'; x.fill(); x.strokeStyle = KN; x.lineWidth = 3.5; x.lineJoin = 'round'; x.stroke(); x.font = '400 27px Bungee, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 6; x.strokeStyle = '#fffaf0'; x.strokeText(h.ram.chu, 0, 1); x.fillStyle = '#b23a2a'; x.fillText(h.ram.chu, 0, 1); x.restore();
+    const s = h.xeS, n = 11, to = Math.min(1, (h.ram.d - h.ram.t) * 9), px = h.xeX > W / 2 ? h.xeX - 2.7 * s : h.xeX + 2.7 * s, py = h.xeY - 1.2 * s; x.save(); x.translate(Math.max(56, Math.min(W - 56, px)), py); x.rotate(-.09); x.scale(to * .7, to * .7); x.beginPath(); for (let i = 0; i < n * 2; i++) { const r = i % 2 ? 47 : 70, a = i * Math.PI / n; x.lineTo(Math.cos(a) * r * 1.12, Math.sin(a) * r * .62); } x.closePath(); x.fillStyle = '#ffd65a'; x.fill(); x.strokeStyle = KN; x.lineWidth = 3.5; x.lineJoin = 'round'; x.stroke(); x.font = '400 27px Bungee, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 6; x.strokeStyle = '#fffaf0'; x.strokeText(h.ram.chu, 0, 1); x.fillStyle = '#b23a2a'; x.fillText(h.ram.chu, 0, 1); x.restore();
   };
   const khung = (h, dt) => {
     const t0 = performance.now(), w = cv.clientWidth, c = cv.clientHeight; if (!w || !c) return;
@@ -2245,6 +2245,8 @@ requestAnimationFrame(nhip);
 #giaotoi{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;background:#c4bbad;width:100%;padding:0}#giaotoi.hien{display:flex}#giaotoi .nx{flex:1;min-height:0;position:relative;overflow:hidden}#giaotoi .nx img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(6px) brightness(.9)}#giaotoi .nx svg{position:absolute;left:50%;bottom:0;height:92%;max-width:112%;transform:translateX(-50%)}#giaotoi .mo{transform-box:fill-box;transform-origin:50% 50%;animation:chop 3.6s infinite}
 #giaotoi p{margin:0;padding:15px 12px;background:linear-gradient(#e3b277,#b87a3e);box-shadow:0 -3px 0 #ffe2b0;z-index:1;font-weight:700;color:#fffaf0;font-size:17px;text-align:center}
 #binhrot.hien.trai{transform:scaleX(-1) rotate(-48deg);transform-origin:50% 50%}
+#gbao.nho2{left:80px;right:8px;transform:none;width:auto;max-width:none;font-size:13.5px;line-height:1.2;padding:6px 10px;border-radius:9px;min-height:0}#giao:has(#den.hien) #gbao.nho2{right:128px}
+#duong.ba #bboc{top:64px;min-height:44px;padding:7px 16px}
 </style>
 </body>
 </html>
