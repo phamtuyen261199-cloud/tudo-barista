@@ -1928,7 +1928,7 @@ const PHO = (() => {
   /* nhiễu mượt, lặp kín theo cả hai chiều */
   const nhieu = (u, v, pu, pv, k) => { const i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, e = a * a * (3 - 2 * a), d = b * b * (3 - 2 * b), q = (m, n) => bam((m % pu + pu) % pu + k * 57, (n % pv + pv) % pv + k * 131); return (q(i, j) * (1 - e) + q(i + 1, j) * e) * (1 - d) + (q(i, j + 1) * (1 - e) + q(i + 1, j + 1) * e) * d; };
   const fbm = (u, v, pu, pv, k, n = 4) => { let t = 0, a = .5, s = 0; for (let i = 0; i < n; i++) { t += a * nhieu(u, v, pu, pv, k + i); s += a; a *= .5; u *= 2; v *= 2; pu *= 2; pv *= 2; } return t / s; };
-  const TW = 192, TH = 768, TD = 39; // tấm vân mặt đường: ngang hết lòng đường, dài 39 mét rồi lặp lại
+  const TW = 288, TH = 1024, TD = 39; // tấm vân mặt đường: ngang hết lòng đường, dài 39 mét rồi lặp lại
   const canh = (x, c, n, f) => { for (let i = 0; i < n; i++) f(i); };
   const nhanh = (x, a, b, goc, dai, day, cap, hoa) => { const c = a + Math.cos(goc) * dai, d = b + Math.sin(goc) * dai; x.strokeStyle = '#4b2c1d'; x.lineWidth = day; x.lineCap = 'round'; x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo((a + c) / 2 + (Math.random() - .5) * dai * .25, (b + d) / 2, c, d); x.stroke(); if (cap < 3) for (let i = 0; i < 3; i++) hoa.push([a + (c - a) * Math.random() + (Math.random() - .5) * 15, b + (d - b) * Math.random() + (Math.random() - .5) * 15]); if (!cap) return; const n = cap > 3 ? 3 : 2; for (let i = 0; i < n; i++) nhanh(x, c, d, goc + (i - (n - 1) / 2) * (.62 + Math.random() * .25) + (Math.random() - .5) * .3, dai * (.68 + Math.random() * .16), day * .66, cap - 1, hoa); };
   const cayHoa = (m1, m2, m3, nhuy, chau1, chau2) => bang2(300, 420, x => {
@@ -1954,6 +1954,7 @@ const PHO = (() => {
       for (let j = 0; j < TH; j++) for (let i = 0; i < TW; i++) { const u = i / TW, v = j / TH, lan = u * 3 % 1, banh = Math.exp(-(((lan - .27) / .1) ** 2)) + Math.exp(-(((lan - .73) / .1) ** 2)), t = Math.max(0, fbm(u * 5, v * 12, 5, 12, 21) - .42) * 1.7 + banh * .3, k = (j * TW + i) * 4; a[k] = 255; a[k + 1] = 196; a[k + 2] = 104; a[k + 3] = Math.min(255, t * 255 * (.72 + bam(i, j + 999) * .5)); }
       x.putImageData(d, 0, 0);
     }); if (k) return; }
+    for (const [n, a] of [['vanC', .34], ['vanS', .14]]) S[n] = bang2(TW, TH, x => { x.drawImage(S.van, 0, 0); x.globalAlpha = a; x.drawImage(S.bong, 0, 0); });
     S.bongu = bang2(TW, TH, x => { x.drawImage(S.bong, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(206,226,240,.9)'; x.fillRect(0, 0, TW, TH); });
     S.may = bang2(512, 150, x => { // mây chiều, bụng mây ăn nắng
       const d = x.createImageData(512, 150), a = d.data;
@@ -1975,18 +1976,19 @@ const PHO = (() => {
   const voi = m => { let v = 0; const j = Math.floor(m / 8.4); for (let k = j; k < j + 3; k++) { const c = nhaO(k); if (!c) continue; const s = k * 8.4, e = s + 8.1, t = Math.min(c, (e - m) / DOC); if (t > 0 && t >= (s - m) / DOC) v = Math.max(v, t * NGHIENG); } return v; }; // bóng nhà vươn ra bao xa tại mét m
   /* Tô từng lớp ngang của mặt đường: vân, ánh nắng, màu hắt từ tường, bóng đổ */
   const lop = (p, q) => {
-    const gan0 = v => Math.round(v * tl) / tl, y1 = gan0(p[1]), y0 = gan0(q[1]), dy = y1 - y0; if (dy <= 0) return; const buoc = Math.max(1, Math.round(2.4 * tl)) / tl, n = Math.ceil(dy / buoc - .01);
+    const gan0 = v => Math.round(v * tl) / tl, y1 = gan0(p[1]), y0 = gan0(q[1]), dy = y1 - y0; if (dy <= 0) return; const buoc = Math.max(1, Math.round((p[2] > f / 24 ? 2.1 : 2) * (muc ? 1.35 : 1) * tl)) / tl, n = Math.ceil(dy / buoc - .01);
+    const gop = !g.dem && uot < .02;
     for (let k = 0; k < n; k++) {
       const y = y0 + k * buoc, hc = Math.min(buoc, y1 - y), t = (y + hc / 2 - y0) / dy, s = q[2] + (p[2] - q[2]) * t, D = f / s, m = m0 + D - D0, c = q[0] + (p[0] - q[0]) * t, X = u => c + u * s, v = (1 - (m / TD % 1 + 1) % 1) * (TH - 2);
-      if (D < 46) { x.globalAlpha = Math.min(.85, 1.25 - D / 40); x.drawImage(S.van, 0, v, TW, 1, X(-LE), y, LE * 2 * s, hc); }
+      if (D < 46) { x.globalAlpha = Math.min(.85, 1.25 - D / 40); x.drawImage(gop ? g.ngay ? S.vanS : S.vanC : S.van, 0, v, TW, 1, X(-LE + .3), y, (LE * 2 - .6) * s, hc); }
       if (uot > .02) { x.globalAlpha = .26 * uot; x.fillStyle = '#1c2436'; x.fillRect(X(-HE), y, HE * 2 * s, hc); }
       if (!muc || uot > .02) {
         x.globalAlpha = 1; const jt = Math.floor(m / 8.4), r1 = bam(jt * 2, -4), r2 = bam(jt * 2 + 1, 10);
-        x.globalAlpha = g.dem ? .26 : .5; if (r1 >= .1) x.drawImage(S.hat[Math.floor(r1 * 97) % 6], 0, 0, 64, 1, X(-HE), y, 3.4 * s, hc);
-        x.globalCompositeOperation = 'lighter'; const dr = ((m - 9) % 26 + 39) % 26 - 13, dl = (m % 26 + 39) % 26 - 13, e1 = Math.exp(-((dr / 5) ** 2)), e2 = Math.exp(-((dl / 5) ** 2)); if (g.dem) { if (e1 > .04) { x.globalAlpha = .42 * e1; x.drawImage(S.am, 0, 0, 64, 1, X(4.6 - 5 * e1 - .5), y, (10 * e1 + 1) * s, hc); } if (e2 > .04) { x.globalAlpha = .42 * e2; x.drawImage(S.am, 0, 0, 64, 1, X(-4.6 - 5 * e2 - .5), y, (10 * e2 + 1) * s, hc); } } x.globalAlpha = Math.min(.85, (g.dem ? .07 + .3 * Math.max(e1, e2) : Math.min(g.ngay ? .2 : .5, .05 + D / 95)) * (1 - uot * .5) + uot * (g.dem ? .34 : .4)); x.drawImage(uot > .5 && !g.dem ? S.bongu : S.bong, 0, v, TW, 1, X(-LE), y, LE * 2 * s, hc); x.globalCompositeOperation = 'source-over';
+        x.globalAlpha = g.dem ? .26 : .5; if (r1 >= .1 && D < 42) x.drawImage(S.hat[Math.floor(r1 * 97) % 6], 0, 0, 64, 1, X(-HE), y, 3.4 * s, hc);
+        if (gop) x.globalAlpha = 1; else { x.globalCompositeOperation = 'lighter'; const dr = ((m - 9) % 26 + 39) % 26 - 13, dl = (m % 26 + 39) % 26 - 13, e1 = Math.exp(-((dr / 5) ** 2)), e2 = Math.exp(-((dl / 5) ** 2)); if (g.dem) { if (e1 > .04) { x.globalAlpha = .42 * e1; x.drawImage(S.am, 0, 0, 64, 1, X(4.6 - 5 * e1 - .5), y, (10 * e1 + 1) * s, hc); } if (e2 > .04) { x.globalAlpha = .42 * e2; x.drawImage(S.am, 0, 0, 64, 1, X(-4.6 - 5 * e2 - .5), y, (10 * e2 + 1) * s, hc); } } x.globalAlpha = Math.min(.85, (g.dem ? .07 + .3 * Math.max(e1, e2) : Math.min(g.ngay ? .2 : .5, .05 + D / 95)) * (1 - uot * .5) + uot * (g.dem ? .34 : .4)); x.drawImage(uot > .5 && !g.dem ? S.bongu : S.bong, 0, v, TW, 1, X(-LE + .3), y, (LE * 2 - .6) * s, hc); x.globalCompositeOperation = 'source-over'; }
       }
       if (g.dem) continue;
-      const dd = (1 - uot * .75) * (g.ngay ? .3 : .36) * Math.min(1, 1.5 - D / 110); if (dd <= 0) continue; x.globalAlpha = dd;
+      const dd = (1 - uot * .75) * (g.ngay ? .3 : .36) * Math.min(1, 1.5 - D / 110); if (dd <= 0 || D > 75) continue; x.globalAlpha = dd;
       const b = (voi(m - .35) + voi(m) * 2 + voi(m + .35)) / 4, x0 = HE - b, pen = .3 + b * .16; if (b > .1) { x.drawImage(S.mem, 0, 0, 64, 1, X(x0 - pen / 2), y, pen * s, hc); x.fillStyle = `rgb(${BONG})`; x.fillRect(X(x0 + pen / 2), y, (b - pen / 2 + .1) * s, hc); }
       const soi = (u, w) => { if (u + w > x0) w = Math.min(w, x0 - u); if (w > .03) x.drawImage(S.soi, 0, 0, 64, 1, X(u - w), y, w * 2 * s, hc); };
       const c1 = Math.ceil((m - 3) / 17) * 17 + 3, tc = (c1 - m) / DOC; if (tc < 5.2 && bam(c1, 3) < .7) { if (tc < 2.4) soi(6.2 - tc * NGHIENG, .16); const e = 1 - ((tc - 3.2) / 1.7) ** 2; if (e > 0) soi(6.2 - tc * NGHIENG, 1.5 * Math.sqrt(e) * (.8 + .35 * nhieu(m * 2.3, 1, 999, 9, 5))); }
@@ -1997,15 +1999,15 @@ const PHO = (() => {
   const MTX = l => W * .6 + l * .35;
   const troiTet = h => {
     const t = x.createLinearGradient(0, 0, 0, hor + 8); g.troi.forEach((c, i) => t.addColorStop(i / (g.troi.length - 1), c)); x.fillStyle = t; x.fillRect(0, 0, W, hor + 40);
-    const l = -cx1(m0) * W * .9, mx = MTX(l), my = hor * .8, r = x.createRadialGradient(mx, my, 6, mx, my, W * .62); r.addColorStop(0, '#fffbe0'); r.addColorStop(.1, '#ffeeb0d8'); r.addColorStop(.34, '#ffc76a70'); r.addColorStop(1, '#ffb25000'); 
+    const l = -cx1(m0) * W * .9, mx = MTX(l), my = hor * .8, r = 0;
     const w = W * 1.9, o = ((l * .5 + h.tg * 2.4) % w + w) % w, c = hor * .92; for (const k of [o - w, o]) x.drawImage(S.may, k, hor * .02, w + 1, c);
-    x.fillStyle = r; x.fillRect(0, 0, W, hor + 40); x.fillStyle = '#fffdf0'; x.beginPath(); x.arc(mx, my, W * .05, 0, 7); x.fill();
+    veQuang('mc', [[0, '#fffbe0'], [.1, '#ffeeb0d8'], [.34, '#ffc76a70'], [1, '#ffb25000']], mx, my, W * .62, 1); x.fillStyle = '#fffdf0'; x.beginPath(); x.arc(mx, my, W * .05, 0, 7); x.fill();
     thapCao(l, mx);
     for (let i = -2; i < 17; i++) { const w = W / 11, a = i * w + ((l * .8) % (w * 6)), n = i - Math.trunc(l * .8 / (w * 6)) * 6, c = 12 + bam(n, 11) * hor * .24; x.fillStyle = '#d99a63'; x.fillRect(a, hor - c, w * .86, c + 30); x.fillStyle = '#ffdc9a'; x.fillRect(a + (a < mx ? w * .86 - 2 : 0), hor - c, 2, c); }
   };
   const troiSang = h => {
     const t = x.createLinearGradient(0, 0, 0, hor + 8); g.troi.forEach((c, i) => t.addColorStop(i / (g.troi.length - 1), c)); x.fillStyle = t; x.fillRect(0, 0, W, hor + 40);
-    const l = -cx1(m0) * W * .9, mx = MTX(l) + W * .12, my = hor * .3, r = x.createRadialGradient(mx, my, 4, mx, my, W * .55); r.addColorStop(0, '#fffdf0'); r.addColorStop(.09, '#fff8d6d0'); r.addColorStop(.32, '#fff2c04c'); r.addColorStop(1, '#fff2c000'); x.fillStyle = r; x.fillRect(0, 0, W, hor + 40);
+    const l = -cx1(m0) * W * .9, mx = MTX(l) + W * .12, my = hor * .3, r = 0; veQuang('ms', [[0, '#fffdf0'], [.09, '#fff8d6d0'], [.32, '#fff2c04c'], [1, '#fff2c000']], mx, my, W * .55, 1);
     const w = W * 1.9, o = ((l * .5 + h.tg * 2.4) % w + w) % w; for (const k of [o - w, o]) x.drawImage(S.maytrang, k, hor * .02, w + 1, hor * .9);
     hinhCao(); const q = l * .55, v = (i, a, c) => { const w = c * i.width / i.height; x.drawImage(i, a - w / 2, hor + 10 - c, w, c); }; x.globalAlpha = .92; v(S.l81s, W * .24 + q, hor * .66); v(S.btxs, W * .84 + q, hor * .47); x.globalAlpha = 1;
     for (let i = -2; i < 17; i++) { const w = W / 11, a = i * w + ((l * .8) % (w * 6)), n = i - Math.trunc(l * .8 / (w * 6)) * 6, c = 12 + bam(n, 11) * hor * .24; x.fillStyle = '#b4cbc8'; x.fillRect(a, hor - c, w * .86, c + 30); x.fillStyle = '#dfeae0'; x.fillRect(a + w * .86 - 3, hor - c, 3, c); }
@@ -2014,7 +2016,9 @@ const PHO = (() => {
   /* mây xám kéo tới khi mưa */
   const troiMua = h => { if (uot < .02) return; const t = x.createLinearGradient(0, 0, 0, hor + 20); t.addColorStop(0, g.dem ? 'rgba(20,24,44,.8)' : 'rgba(92,106,124,.9)'); t.addColorStop(1, g.dem ? 'rgba(50,50,76,.5)' : 'rgba(176,184,186,.8)'); x.globalAlpha = uot; x.fillStyle = t; x.fillRect(0, 0, W, hor + 40); x.globalAlpha = 1; };
   const gonMua = h => { if (uot < .1 || muc) return; x.strokeStyle = `rgba(226,240,248,${.5 * uot})`; x.lineWidth = 1.3; x.beginPath(); for (let i = 0; i < 26; i++) { const t = (h.tg * 1.9 + bam(i, 61)) % 1, v = Math.floor(h.tg * 1.9 + bam(i, 61)), D = 3.6 + bam(i + v * 31, 62) * 20, a = P((bam(i + v * 31, 63) - .5) * 9, 0, D), r = t * .42 * a[2]; x.globalAlpha = 1; x.moveTo(a[0] + r, a[1]); x.ellipse(a[0], a[1], r, r * .3, 0, 0, 7); } x.stroke(); };
-  const quang = () => { if (g.ngay) { const l = -cx1(m0) * W * .9, mx = MTX(l) + W * .12, r = x.createRadialGradient(mx, hor * .3, 0, mx, hor * .3, W * 1.1); r.addColorStop(0, `rgba(255,246,210,${.34 * (1 - uot)})`); r.addColorStop(1, 'rgba(255,246,210,0)'); x.globalCompositeOperation = 'screen'; x.fillStyle = r; x.fillRect(-20, -20, W + 40, C + 40); x.globalCompositeOperation = 'source-over'; return; } if (uot > .6) return; const l = -cx1(m0) * W * .9, mx = MTX(l), my = hor * .8, r = x.createRadialGradient(mx, my, 0, mx, my, W * 1.05); r.addColorStop(0, 'rgba(255,214,130,.55)'); r.addColorStop(.3, 'rgba(255,170,80,.2)'); r.addColorStop(1, 'rgba(255,140,60,0)'); x.globalCompositeOperation = 'screen'; x.fillStyle = r; x.fillRect(-20, -20, W + 40, C + 40); x.globalCompositeOperation = 'source-over'; };
+  const QUANG = {};
+  const veQuang = (k, mau, px, py, r, ma) => { const q = QUANG[k] || (QUANG[k] = bang2(160, 160, x => { const z = x.createRadialGradient(80, 80, 0, 80, 80, 80); mau.forEach(m => z.addColorStop(m[0], m[1])); x.fillStyle = z; x.fillRect(0, 0, 160, 160); })); x.globalAlpha = ma; x.drawImage(q, px - r, py - r, r * 2, r * 2); x.globalAlpha = 1; };
+  const quang = () => { if (uot > .6) return; const l = -cx1(m0) * W * .9, mx = MTX(l); x.globalCompositeOperation = 'lighter'; if (g.ngay) veQuang('s', [[0, 'rgba(255,246,210,.1)'], [.4, 'rgba(255,246,210,.05)'], [1, 'rgba(255,246,210,0)']], mx + W * .12, hor * .3, W * .8, 1 - uot); else veQuang('c', [[0, 'rgba(255,196,110,.34)'], [.3, 'rgba(255,150,70,.13)'], [1, 'rgba(255,130,50,0)']], mx, hor * .8, W * .9, 1 - uot); x.globalCompositeOperation = 'source-over'; };
   /* 8. Dây võng theo đường cong của sợi dây treo hai đầu: y = a·cosh(x/a) */
   const dayTet = (D, so, tg) => {
     const B = 6.7, CAO = 9.9, a = 21, v0 = a * Math.cosh(B / a), gio = Math.sin(tg * 1.1 + so * 2), Y = u => CAO - (v0 - a * Math.cosh(u / a)) * 1.25, pt = u => P(u + gio * .12 * (1 - (u / B) ** 2), Y(u), D);
@@ -2071,9 +2075,7 @@ const PHO = (() => {
   const tiem = j => g.tet ? { 4: 1, 11: 2, 18: 3, 15: 1 }[(j % 22 + 22) % 22] || 0 : 0;
   /* dán mặt tiền lên tường theo phối cảnh: cắt thành nhiều dải đứng */
   const danTiem = (k, ben, X, D1, D2, cao) => {
-    const i = S.tiem[k], D00 = D2 - 8.1, xa = P(X, 0, D1)[0], xb = P(X, 0, D2)[0], n = Math.max(3, Math.min(muc ? 60 : 280, Math.ceil(Math.abs(xb - xa) * (muc ? .5 : 1.3))));
-    const gt = D1 < 26; if (gt) { const e1 = P(X, 0, D1), e2 = P(X, 0, D2), e3 = P(X, cao, D2), e4 = P(X, cao, D1); x.save(); x.beginPath(); x.moveTo(e1[0], e1[1]); x.lineTo(e2[0], e2[1]); x.lineTo(e3[0], e3[1]); x.lineTo(e4[0], e4[1]); x.closePath(); x.clip(); }
-    let a = P(X, 0, D1), b = P(X, cao, D1), Da = D1; for (let q = 1; q <= n; q++) { const Db = 1 / (1 / D1 + (1 / D2 - 1 / D1) * q / n), c = P(X, 0, Db), d = P(X, cao, Db); let u1 = (Da - D00) / 8.1, u2 = (Db - D00) / 8.1; if (ben > 0) { const t = 1 - u1; u1 = 1 - u2; u2 = t; } const x1 = Math.min(a[0], c[0]), w = Math.abs(a[0] - c[0]), y1 = (b[1] + d[1]) / 2, y2 = (a[1] + c[1]) / 2; x.drawImage(i, u1 * 540, 0, Math.max(1, (u2 - u1) * 540), 506, x1 - .3, y1 - (gt ? 1.5 : 0), w + .8, y2 - y1 + (gt ? 3 : 0)); a = c; b = d; Da = Db; } if (gt) x.restore();
+    dan(S.tiem[k], ben, X, D1, D2, cao);
     const e1 = P(X, 0, D1), e2 = P(X, 0, D2), e3 = P(X, cao, D2), e4 = P(X, cao, D1), m = Math.max(0, Math.min(.72, (D1 - 16) / 90)); da(g.dem ? 'rgba(20,20,60,.3)' : g.ngay ? ben > 0 ? 'rgba(70,74,120,.16)' : 'rgba(255,246,214,.06)' : ben > 0 ? 'rgba(92,56,92,.24)' : 'rgba(255,186,84,.16)', e1, e2, e3, e4); if (m) da(`rgba(${so(g.mu).join()},${m})`, e1, e2, e3, e4); vien(D1);
   };
   const thapCao = (l, mx) => { hinhCao(); const o = l * .55, v = (i, a, c) => { const w = c * i.width / i.height; x.drawImage(i, a - w / 2, hor + 10 - c, w, c); }; x.globalAlpha = .9; v(S.l81, W * .24 + o, hor * .66); v(S.btx, W * .84 + o, hor * .47); x.globalAlpha = 1; };
@@ -2106,7 +2108,7 @@ const PHO = (() => {
   let phao = [], hen2 = .4, chop = [0, 0, 0, 0];
   const MPHAO = [[255, 92, 92], [255, 212, 92], [108, 226, 255], [255, 132, 208], [142, 255, 152], [202, 152, 255], [255, 244, 214]];
   const veChumPhao = (h, dt) => {
-    hen2 -= dt; if (le && uot < .3 && hen2 <= 0 && phao.length < (muc ? 2 : 5)) { const k = Math.floor(Math.random() * 3), n = muc ? 22 : 44; hen2 = .35 + Math.random() * .85; phao.push({ u: .1 + Math.random() * .8, v: .2 + Math.random() * .42, t: -.75, k, r: (.17 + Math.random() * .11) * W, m: MPHAO[Math.floor(Math.random() * 7)], m2: MPHAO[Math.floor(Math.random() * 7)], tia: Array.from({ length: n }, (_, i) => [i / n * 6.283 + Math.random() * .1, k === 1 ? 1 : Math.sqrt(Math.random()) * .96 + .08]) }); }
+    hen2 -= dt; if (le && uot < .3 && hen2 <= 0 && phao.length < (muc ? 2 : 3)) { const k = Math.floor(Math.random() * 3), n = muc ? 18 : 32; hen2 = .35 + Math.random() * .85; phao.push({ u: .1 + Math.random() * .8, v: .2 + Math.random() * .42, t: -.75, k, r: (.17 + Math.random() * .11) * W, m: MPHAO[Math.floor(Math.random() * 7)], m2: MPHAO[Math.floor(Math.random() * 7)], tia: Array.from({ length: n }, (_, i) => [i / n * 6.283 + Math.random() * .1, k === 1 ? 1 : Math.sqrt(Math.random()) * .96 + .08]) }); }
     chop[3] *= Math.exp(-dt * 3.2); x.save(); x.globalCompositeOperation = 'lighter'; x.lineCap = 'round';
     for (const p of phao) { const t0 = p.t; p.t += dt; const px = p.u * W, py = p.v * hor;
       if (p.t < 0) { const q = 1 + p.t / .75, y = hor - (hor - py) * (1 - (1 - q) ** 2); x.strokeStyle = '#ffe2a0c0'; x.lineWidth = 2; x.beginPath(); x.moveTo(px, y); x.lineTo(px, y + 16 * (1 - q) + 4); x.stroke(); continue; }
@@ -2126,7 +2128,7 @@ const PHO = (() => {
   const choang = () => { if (chop[3] < .03) return; x.globalCompositeOperation = 'lighter'; x.fillStyle = `rgba(${chop.slice(0, 3)},${(chop[3] * .07).toFixed(3)})`; x.fillRect(-20, -20, W + 40, C + 40); x.globalCompositeOperation = 'source-over'; };
   /* ===== Tường nhà nhiều chi tiết: gạch, vữa ố, gờ cửa, lan can sắt, máy lạnh, cửa kéo =====
      Mỗi kiểu nhà vẽ sẵn một tấm (ngang 8,1 mét), lúc chạy dán lên tường theo phối cảnh. */
-  const TILE = .7, nhaVe = {};
+  const TILE = .92, nhaVe = {};
   const mauRgb = (c, k) => `rgb(${so(c).map(v => Math.max(0, Math.min(255, Math.round(v * k))))})`;
   const thoTuong = (x, w, h, mau, gach, sd) => { // thân tường: gạch hoặc vữa
     x.fillStyle = mau; x.fillRect(0, 0, w, h); const R = k => bam(sd * 977 + k, 501);
@@ -2169,9 +2171,15 @@ const PHO = (() => {
     const gach = k % 2 === 0; thoTuong(x, 300, 480, mauRgb(MAU[k][1], gach ? 1.12 : 1.2), gach, k + 40); if (g.dem) { x.fillStyle = 'rgba(22,22,62,.46)'; x.fillRect(0, 0, 300, 480); } x.scale(.62, .62); cuaSo(x, 90, 180, 104, 88, k * 3 + 90, g.dem, 1); cuaSo(x, 300, 420, 104, 88, k * 3 + 91, g.dem, 0); mayLanh(x, 300, 210); }); };
   /* dán một tấm hình lên tường nhìn xiên */
   const dan = (i, ben, X, D1, D2, cao) => {
-    const D00 = D2 - 8.1, xa = P(X, 0, D1)[0], xb = P(X, 0, D2)[0], n = Math.max(3, Math.min(muc ? 60 : 280, Math.ceil(Math.abs(xb - xa) * (muc ? .4 : 1.15)))), w0 = i.width, h0 = i.height;
-    const gt = D1 < 26; if (gt) { const e1 = P(X, 0, D1), e2 = P(X, 0, D2), e3 = P(X, cao, D2), e4 = P(X, cao, D1); x.save(); x.beginPath(); x.moveTo(e1[0], e1[1]); x.lineTo(e2[0], e2[1]); x.lineTo(e3[0], e3[1]); x.lineTo(e4[0], e4[1]); x.closePath(); x.clip(); }
-    let a = P(X, 0, D1), b = P(X, cao, D1), Da = D1; for (let q = 1; q <= n; q++) { const Db = 1 / (1 / D1 + (1 / D2 - 1 / D1) * q / n), c = P(X, 0, Db), d = P(X, cao, Db); if (Math.max(a[0], c[0]) > -2 && Math.min(a[0], c[0]) < W + 2) { let u1 = (Da - D00) / 8.1, u2 = (Db - D00) / 8.1; if (ben > 0) { const t = 1 - u1; u1 = 1 - u2; u2 = t; } const y1 = (b[1] + d[1]) / 2, y2 = (a[1] + c[1]) / 2; x.drawImage(i, Math.max(0, u1) * w0, 0, Math.max(.6, (u2 - u1) * w0), h0, Math.min(a[0], c[0]) - .3, y1 - (gt ? 1.5 : 0), Math.abs(a[0] - c[0]) + .8, y2 - y1 + (gt ? 3 : 0)); } a = c; b = d; Da = Db; } if (gt) x.restore(); };
+    if (D1 > 17) i = i.nho || (i.nho = bang2(i.width * .42 | 0, i.height * .42 | 0, (x, c) => { x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height); }));
+    const D00 = D2 - 8.1, w0 = i.width, h0 = i.height, e1 = P(X, 0, D1), e2 = P(X, 0, D2), e3 = P(X, cao, D2), e4 = P(X, cao, D1);
+    x.save(); if (D1 < 30) { x.beginPath(); x.moveTo(e1[0], e1[1]); x.lineTo(e2[0], e2[1]); x.lineTo(e3[0], e3[1]); x.lineTo(e4[0], e4[1]); x.closePath(); x.clip(); }
+    const xa = e1[0], xb = e2[0], dx = Math.abs(xb - xa), doc = Math.max(Math.abs(e3[1] - e4[1]), Math.abs(e2[1] - e1[1])) / Math.max(1, dx), nc = Math.max(3, Math.min(muc ? 60 : 210, Math.ceil(dx * Math.max(.3, doc) / (muc ? 1.5 : .72))));
+    let a = e1, b = e4, Da = D1;
+    for (let q = 1; q <= nc; q++) { const Db = 1 / (1 / D1 + (1 / D2 - 1 / D1) * q / nc), c = P(X, 0, Db), d = P(X, cao, Db);
+      if (Math.max(a[0], c[0]) > -2 && Math.min(a[0], c[0]) < W + 2) { let u1 = (Da - D00) / 8.1, u2 = (Db - D00) / 8.1; if (ben > 0) { const z = 1 - u1; u1 = 1 - u2; u2 = z; } const y1 = (b[1] + d[1]) / 2; x.drawImage(i, Math.max(0, u1) * w0, 0, Math.max(.5, (u2 - u1) * w0), h0, Math.min(a[0], c[0]) - .3, y1 - 1.2, Math.abs(a[0] - c[0]) + .8, (a[1] + c[1]) / 2 - y1 + 2.4); }
+      a = c; b = d; Da = Db; }
+    x.restore(); };
   const phuAnh = (ben, X, D1, D2, cao) => { const e1 = P(X, 0, D1), e2 = P(X, 0, D2), e3 = P(X, cao, D2), e4 = P(X, cao, D1), m = Math.max(0, Math.min(.74, (D1 - 15) / 82)); if (!g.dem) da(g.ngay ? ben > 0 ? 'rgba(70,74,120,.17)' : 'rgba(255,246,214,.14)' : ben > 0 ? 'rgba(88,54,96,.25)' : 'rgba(255,190,92,.2)', e1, e2, e3, e4); if (m) da(`rgba(${so(g.mu).join()},${m})`, e1, e2, e3, e4); };
   /* ban công nhô ra: sàn bê tông và lan can sắt */
   const banCong = (ben, X, y, D1, D2, mau) => { const L = D2 - D1, a = Math.max(GAN + .05, D1 + L * .06), b = D1 + L * .7, X2 = X - ben * .95; if (b <= a + .2) return; const q = (u, v, D) => P(u, v, D), s = q(X2, y, a)[2];
@@ -2252,10 +2260,10 @@ const PHO = (() => {
     if (!h.ram) return; h.ram.t -= dt; if (h.ram.t <= 0) { h.ram = null; return; }
     const s = h.xeS, n = 11, to = Math.min(1, (h.ram.d - h.ram.t) * 9), px = h.xeX > W / 2 ? h.xeX - 2.7 * s : h.xeX + 2.7 * s, py = h.xeY - 1.2 * s; x.save(); x.translate(Math.max(56, Math.min(W - 56, px)), py); x.rotate(-.09); x.scale(to * .7, to * .7); x.beginPath(); for (let i = 0; i < n * 2; i++) { const r = i % 2 ? 47 : 70, a = i * Math.PI / n; x.lineTo(Math.cos(a) * r * 1.12, Math.sin(a) * r * .62); } x.closePath(); x.fillStyle = '#ffd65a'; x.fill(); x.strokeStyle = KN; x.lineWidth = 3.5; x.lineJoin = 'round'; x.stroke(); x.font = '400 27px Bungee, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 6; x.strokeStyle = '#fffaf0'; x.strokeText(h.ram.chu, 0, 1); x.fillStyle = '#b23a2a'; x.fillText(h.ram.chu, 0, 1); x.restore();
   };
-  let thap = false, qua = 0;
+  let thap = 0, soK = 0, cham2 = 0, bd = 0;
   const khung = (h, dt) => {
     const t0 = performance.now(), w = cv.clientWidth, c = cv.clientHeight; if (!w || !c) return;
-    const dp = Math.min(window.devicePixelRatio || 1, thap ? .7 : muc ? 1 : 1.6); if (w !== W || c !== C || dp !== tl) { W = w; C = c; tl = dp; cv.width = Math.round(w * dp); cv.height = Math.round(c * dp); }
+    const dp = Math.min(window.devicePixelRatio || 1, [2, 1.6, 1.35, 1.15][Math.min(3, thap)]); if (w !== W || c !== C || dp !== tl) { W = w; C = c; tl = dp; cv.width = Math.round(w * dp); cv.height = Math.round(c * dp); }
     x.setTransform(tl, 0, 0, tl, 0, 0); h.tg += dt; h.lx += (h.lan - h.lx) * Math.min(1, dt * 11);
     f = .545 * W; const day = C * .9; Hc = Math.min(6.7, (day - C * .33) * D0 / f); hor = day - Hc * f / D0; cam = (h.lx - 1) * LAN * .42;
     uot += ((h.mua > 0 ? 1 : 0) - uot) * Math.min(1, dt * 1.4); m0 = h.qd * U + h.lech; ox0 = cx(m0); ox1 = cx1(m0); oy0 = cy(m0); oy1 = cy1(m0);
@@ -2264,11 +2272,11 @@ const PHO = (() => {
     const L = 2.6, N = muc ? 34 : 46, i0 = Math.floor((m0 + GAN - D0) / L), dat = [];
     for (let i = 0; i <= N; i++) dat.push(Math.max(GAN, (i0 + i) * L - m0 + D0));
     const ds = h.ds.filter(e => e.hien3 && e.loai !== 'canh').map(e => [e, D0 + (e.d - h.qd) * U]);
-    const DAI = 8.4, xaNhat = dat[N], sau = ds.some(q => q[0].loai === 'den' && q[1] < D0 && q[1] > GAN - 4 || (q[0].loai === 'oga' || q[0].loai === 'vung') && q[1] - 1.3 < D0 && q[1] > GAN - 1);
+    const DAI = 8.4, xaNhat = dat[N], sau = !ds.some(q => ['rao', 'ba', 'meo', 'nguoc'].includes(q[0].loai) && q[1] < D0 && q[1] > GAN);
     x.fillStyle = T(g.dat, 99); x.fillRect(-20, hor - 2, W + 40, 60);
     for (let i = N - 1; i >= 0; i--) {
       const a = dat[i], b = dat[i + 1]; if (b <= GAN + .01) continue; const chan = (i0 + i) & 1, m = (i0 + i) * L;
-      const p = P(0, 0, a), q = P(0, 0, b), s1 = p[2], s2 = q[2]; if (p[1] > q[1] - .5) {
+      const p = P(0, 0, a), q = P(0, 0, b), s1 = p[2], s2 = q[2]; if (g.tet) { p[1] = Math.round(p[1] * tl) / tl; q[1] = Math.round(q[1] * tl) / tl; } if (p[1] > q[1] - .5) {
         const dai = (u, v, mau) => da(T(mau, a), [p[0] + u * s1, p[1] + 1], [p[0] + v * s1, p[1] + 1], [q[0] + v * s2, q[1]], [q[0] + u * s2, q[1]]);
         da(T(g.dat, a), [-20, p[1] + 1], [W + 20, p[1] + 1], [W + 20, q[1]], [-20, q[1]]);
         dai(-HE - .4, HE + .4, chan ? g.he : '#dcc79c'); dai(-LE - .32, LE + .32, chan ? '#b23a2a' : '#fffaf0'); dai(-LE, LE, g.duong);
@@ -2291,7 +2299,8 @@ const PHO = (() => {
     if (uot > .05) { x.lineCap = 'round'; for (const [n, dai, day, a, v] of [[muc ? 26 : 54, 15, 1, .34, 1.5], [muc ? 12 : 26, 34, 1.7, .5, 2.3]]) { x.strokeStyle = `rgba(232,242,250,${a * uot})`; x.lineWidth = day; x.beginPath(); for (let i = 0; i < n; i++) { const q = h.tg * v + bam(i, n), k = Math.floor(q), py = (q - k) * (C + 90) - 60, px = bam(i + k * 53, n + 1) * (W + 90) - (q - k) * 60, d = dai * (.7 + .6 * bam(i, 5)); x.moveTo(px, py); x.lineTo(px - d * .2, py + d); } x.stroke(); } x.lineCap = 'butt'; }
     veRam(h, dt); x.setTransform(tl, 0, 0, tl, 0, 0); bang(h);
     // tự đo: vẽ lâu hoặc khung hình thưa thì hạ mức
-    const t1 = performance.now(); ve += (t1 - t0 - ve) * .1; if (cu && t0 - cu < 600) { tb += (t0 - cu - tb) * .1; dem += t0 - cu; } cu = t0; if (dem > 1800 && (ve > 13 || tb > 45)) { dem = 0; const nang = tb > 85 || ve > 45; tb = 16; ve = 4; if (muc < 1) datMuc(1); else if (!thap) thap = true; else if (nang && ++qua > 1) datMuc(2); }
+    const t1 = performance.now(), dk = t0 - cu; ve += (t1 - t0 - ve) * .1; if (!bd) bd = t0; if (cu && dk < 400) { tb += (Math.min(90, dk) - tb) * .05; if (t0 - bd > 2500) { dem += dk; soK++; } } cu = t0;
+    if (dem > 2500) { const fps = soK * 1000 / dem; dem = 0; soK = 0; if (fps < 27) cham2++; else cham2 = 0; if (cham2 > 1) { cham2 = 0; if (thap < 1) thap = 1; else if (muc < 1) datMuc(1); else if (thap < 3) thap++; else if (fps < 11) datMuc(2); } }
   };
   /* Vẽ sẵn từng phần nhỏ, cách nhau một nhịp, để màn đóng gói không bị khựng */
   const viec = () => [() => sanHinh(1), () => sanHinh(1), () => sanHinh(), hinhNguoi, hinhCao, () => g.dem && hinhDem(), sanCay, ...[0, 1, 2, 3, 4, 5].flatMap(k => [() => tamHong(k), ...[1, 2, 3, 4].map(t => () => tamNha(k, t))])];
@@ -2301,7 +2310,7 @@ const PHO = (() => {
   return {
     doiCanh: k => doi(k), sanSang() { if (muc > 1 || H && H.buoc === 'chay') return; nap(); doi((G && $('app').dataset.gio || 'sang') + 'Tet', true); },
     U, dung: () => muc < 2, muc: () => muc, datMuc, khung, so: () => ({ muc, thap, ve, tb }),
-    batDau(h) { if (!tayChon) muc = Math.max(0, muc - 1); thap = false; qua = 0; nap(); cv = $('pho'); x = cv.getContext('2d'); W = 0; dem = 0; cu = 0; tb = 16; ve = 4; nho = {}; giot = []; g = GIO[h.canhGio = G && $('app').dataset.gio || chon(['sang', 'sang', 'chieu', 'toi'])]; doi(h.canhGio + 'Tet'); uot = 0; phao = []; chop = [0, 0, 0, 0]; h.lx = h.lan; h.tg = 0; h.lech = Math.floor(Math.random() * 400); h.ba = muc < 2 && !!x; $('duong').classList.toggle('ba', h.ba); },
+    batDau(h) { if (!tayChon) muc = Math.max(0, muc - 1); thap = Math.max(0, thap - 1); soK = cham2 = bd = 0; nap(); cv = $('pho'); x = cv.getContext('2d'); W = 0; dem = 0; cu = 0; tb = 16; ve = 4; nho = {}; giot = []; g = GIO[h.canhGio = G && $('app').dataset.gio || chon(['sang', 'sang', 'chieu', 'toi'])]; doi(h.canhGio + 'Tet'); uot = 0; phao = []; chop = [0, 0, 0, 0]; h.lx = h.lan; h.tg = 0; h.lech = Math.floor(Math.random() * 400); h.ba = muc < 2 && !!x; $('duong').classList.toggle('ba', h.ba); },
     ram(h, loai) { if (!h.ba) return; h.ram = { t: .85, d: .85, chu: { vung: 'TOÉ!', meo: 'MÉO!', ba: 'BINH!' }[loai] || 'RẦM!' }; for (let i = 0; i < 16; i++) giot.push({ x: h.xeX, y: h.xeY - 1.9 * h.xeS, vx: (Math.random() - .5) * 330, vy: -120 - Math.random() * 240, r: 2 + Math.random() * 3.5, t: .5 + Math.random() * .4, c: loai === 'vung' ? '#9cc0cc' : chon(['#6d3b1c', '#c98d42', '#fff6e2']) }); }
   };
 })();
